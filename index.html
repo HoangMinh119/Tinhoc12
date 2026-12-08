@@ -1,0 +1,2876 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đổi Mới & Tương Lai Số 2026 | TechVision2026</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#172554',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Design Tokens & Custom Properties */
+        :root {
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Glassmorphism Header & Tab Bar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .navbar-compact {
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+            background: rgba(255, 255, 255, 0.97);
+        }
+
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            height: 330px;
+            width: 100%;
+        }
+
+        /* Sliding Active Pill Indicator */
+        #tab-sliding-pill {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 0;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+            box-shadow: 0 6px 16px -4px rgba(29, 78, 216, 0.42);
+            transition: transform 0.38s var(--ease-out-expo), width 0.38s var(--ease-out-expo), opacity 0.25s ease;
+            will-change: transform, width;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .tab-btn {
+            position: relative;
+            z-index: 1;
+            transition: color 0.25s ease, transform 0.2s var(--ease-spring);
+        }
+
+        .tab-btn.active {
+            color: #ffffff;
+        }
+
+        .tab-btn.active .tab-badge {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        /* Directional Slide + Fade + Subtle Scale Transitions */
+        .tab-panel {
+            will-change: transform, opacity;
+        }
+
+        @keyframes slideInFromRight {
+            0% {
+                opacity: 0;
+                transform: translate3d(24px, 0, 0) scale(0.992);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            0% {
+                opacity: 0;
+                transform: translate3d(-24px, 0, 0) scale(0.992);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @keyframes fadeUpAllMode {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 14px, 0);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .tab-panel.anim-enter-right {
+            animation: slideInFromRight 0.42s var(--ease-out-expo) forwards;
+        }
+
+        .tab-panel.anim-enter-left {
+            animation: slideInFromLeft 0.42s var(--ease-out-expo) forwards;
+        }
+
+        .tab-panel.anim-enter-all {
+            animation: fadeUpAllMode 0.4s var(--ease-out-expo) forwards;
+        }
+
+        .tab-panel.anim-exit-left {
+            opacity: 0;
+            transform: translate3d(-18px, 0, 0) scale(0.995);
+            transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+            pointer-events: none;
+        }
+
+        .tab-panel.anim-exit-right {
+            opacity: 0;
+            transform: translate3d(18px, 0, 0) scale(0.995);
+            transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+            pointer-events: none;
+        }
+
+        /* Staggered Card Reveal inside Active Panel */
+        @keyframes staggerReveal {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 14px, 0);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .tab-panel.is-visible .stagger-item {
+            opacity: 0;
+            animation: staggerReveal 0.48s var(--ease-out-expo) forwards;
+            will-change: transform, opacity;
+        }
+
+        .tab-panel.is-visible .stagger-item:nth-child(1) { animation-delay: 40ms; }
+        .tab-panel.is-visible .stagger-item:nth-child(2) { animation-delay: 95ms; }
+        .tab-panel.is-visible .stagger-item:nth-child(3) { animation-delay: 150ms; }
+        .tab-panel.is-visible .stagger-item:nth-child(4) { animation-delay: 205ms; }
+        .tab-panel.is-visible .stagger-item:nth-child(5) { animation-delay: 260ms; }
+        .tab-panel.is-visible .stagger-item:nth-child(6) { animation-delay: 310ms; }
+
+        /* Navbar & Drawer Active States */
+        .nav-tab-trigger.active {
+            color: #1d4ed8;
+            font-weight: 700;
+            background-color: #eff6ff;
+        }
+
+        .drawer-tab-trigger.active {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border-left: 4px solid #2563eb;
+            font-weight: 600;
+        }
+
+        /* Respect Reduced Motion Preference */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans selection:bg-brand-500 selection:text-white overflow-x-hidden">
+
+    <!-- Thanh tiến trình cuộn trang (Reading Progress Bar) -->
+    <div class="fixed top-0 left-0 w-full h-1 z-[60] bg-slate-200/60 pointer-events-none">
+        <div id="reading-progress" class="h-full bg-gradient-to-r from-brand-500 via-cyan-400 to-brand-700 w-0" style="will-change: width;"></div>
+    </div>
+
+    <!-- 1. Thanh điều hướng cố định (Sticky Navbar) -->
+    <nav id="main-navbar" class="fixed w-full z-50 glass-nav border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8">
+            <div id="navbar-inner" class="flex justify-between items-center gap-3 h-20 transition-all duration-300">
+                <!-- Logo -->
+                <a href="#top" class="flex items-center gap-2.5 xl:gap-3 shrink-0 group">
+                    <div class="w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-900 flex items-center justify-center text-white font-bold text-lg xl:text-xl shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <div class="whitespace-nowrap">
+                        <span class="font-extrabold text-lg xl:text-xl tracking-tight text-slate-900 block leading-none">TechVision<span class="text-brand-600">2026</span></span>
+                        <span class="text-[10px] xl:text-[11px] font-medium text-slate-500 uppercase tracking-wider block mt-0.5">Báo cáo Chiến lược Số</span>
+                    </div>
+                </a>
+                
+                <!-- Các nút chuyển thẻ nhanh trên Desktop (luôn giữ trên 1 dòng) -->
+                <div class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs xl:text-[13px]">
+                    <button type="button" data-tab-target="doi-moi" class="nav-tab-trigger whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-slate-100 font-medium transition-all">
+                        01. Đổi mới Đất nước
+                    </button>
+                    <button type="button" data-tab-target="xu-huong" class="nav-tab-trigger whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-slate-100 font-medium transition-all">
+                        02. Xu hướng CNTT
+                    </button>
+                    <button type="button" data-tab-target="dinh-huong" class="nav-tab-trigger whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-slate-100 font-medium transition-all">
+                        03. Kỹ thuật &amp; Tự động hóa
+                    </button>
+                    <button type="button" data-tab-target="du-lieu" class="nav-tab-trigger whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-slate-100 font-medium transition-all">
+                        04. Dữ liệu &amp; Dự báo
+                    </button>
+                    <button type="button" data-tab-target="he-thong-hoa" class="nav-tab-trigger whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-slate-100 font-medium transition-all">
+                        05. Hệ thống hóa
+                    </button>
+                    <button type="button" data-tab-target="video-tai-nguyen" class="nav-tab-trigger whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-slate-100 font-medium transition-all">
+                        06. Video &amp; Liên kết
+                    </button>
+                </div>
+
+                <!-- Nút mở Menu Mục lục nhanh trên thanh điều hướng -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="open-toc-btn" type="button" aria-label="Mở menu mục lục" class="whitespace-nowrap inline-flex items-center gap-2 px-3 xl:px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200/80 text-xs sm:text-sm font-semibold transition-all">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                        <span>Menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Nút Nổi Góc Dưới Bên Phải (Mục lục nhanh + Cuộn lên đầu) -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
+        <button id="back-to-top" type="button" title="Cuộn lên đầu trang" aria-label="Cuộn lên đầu trang" class="hidden w-12 h-12 rounded-full bg-white text-slate-700 hover:text-brand-700 border border-slate-200 shadow-lg hover:shadow-xl items-center justify-center transition-all hover:-translate-y-1">
+            <i class="fa-solid fa-arrow-up text-lg"></i>
+        </button>
+        
+        <button id="floating-menu-btn" type="button" title="Mở Menu Điều Hướng Nhanh" class="flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-brand-700 hover:bg-brand-800 text-white shadow-xl hover:shadow-brand-500/30 transition-all hover:scale-105 active:scale-95">
+            <i class="fa-solid fa-compass text-lg"></i>
+            <span class="font-semibold text-sm">Mục lục nhanh</span>
+        </button>
+    </div>
+
+    <!-- Ngăn kéo Menu Điều Hướng Nhanh (Slide-over Drawer) -->
+    <div id="toc-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[60] hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="toc-drawer" aria-label="Ngăn kéo mục lục nhanh" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-brand-700 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-lg">Danh Mục 6 Thẻ</h2>
+                    <p class="text-xs text-slate-500">Phím tắt: 1–6 hoặc mũi tên &larr;/&rarr;</p>
+                </div>
+            </div>
+            <button id="close-toc-btn" type="button" aria-label="Đóng menu mục lục" class="w-10 h-10 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Links (6 Thẻ Nội Dung) -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-2.5">
+            <button type="button" data-tab-target="doi-moi" class="drawer-tab-trigger w-full text-left flex items-start gap-3.5 p-3.5 rounded-xl text-slate-700 hover:bg-slate-50 transition-all">
+                <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">01</span>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-sm">Đổi Mới Đất Nước</span>
+                        <kbd class="text-[10px] px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-500">Phím 1</kbd>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-0.5">Chính phủ nhận thức (Cognitive Gov), hạ tầng 5G &amp; làm chủ Core AI</div>
+                </div>
+            </button>
+
+            <button type="button" data-tab-target="xu-huong" class="drawer-tab-trigger w-full text-left flex items-start gap-3.5 p-3.5 rounded-xl text-slate-700 hover:bg-slate-50 transition-all">
+                <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">02</span>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-sm">Xu Hướng Ngành CNTT</span>
+                        <kbd class="text-[10px] px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-500">Phím 2</kbd>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-0.5">GenAI, Agentic AI, Cloud-Native &amp; bảo mật Zero-Trust</div>
+                </div>
+            </button>
+
+            <button type="button" data-tab-target="dinh-huong" class="drawer-tab-trigger w-full text-left flex items-start gap-3.5 p-3.5 rounded-xl text-slate-700 hover:bg-slate-50 transition-all">
+                <span class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">03</span>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-sm">Kỹ Thuật &amp; Tự Động Hóa</span>
+                        <kbd class="text-[10px] px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-500">Phím 3</kbd>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-0.5">Cobots, Digital Twin, Tự động hóa xanh &amp; Bảo trì dự đoán</div>
+                </div>
+            </button>
+
+            <button type="button" data-tab-target="du-lieu" class="drawer-tab-trigger w-full text-left flex items-start gap-3.5 p-3.5 rounded-xl text-slate-700 hover:bg-slate-50 transition-all">
+                <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">04</span>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-sm">Dữ Liệu &amp; Dự Báo</span>
+                        <kbd class="text-[10px] px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-500">Phím 4</kbd>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-0.5">5 biểu đồ tăng trưởng ICT, AI-Native &amp; nhân lực đến 2036</div>
+                </div>
+            </button>
+
+            <button type="button" data-tab-target="he-thong-hoa" class="drawer-tab-trigger w-full text-left flex items-start gap-3.5 p-3.5 rounded-xl text-slate-700 hover:bg-slate-50 transition-all">
+                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">05</span>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-sm">Hệ Thống Hóa Lịch Sử</span>
+                        <kbd class="text-[10px] px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-500">Phím 5</kbd>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-0.5">Dữ liệu vĩ mô &amp; lộ trình công nghệ 26 năm (2000 – 2026)</div>
+                </div>
+            </button>
+
+            <button type="button" data-tab-target="video-tai-nguyen" class="drawer-tab-trigger w-full text-left flex items-start gap-3.5 p-3.5 rounded-xl text-slate-700 hover:bg-slate-50 transition-all">
+                <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">06</span>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-sm">Video &amp; Liên Kết Chuyên Đề</span>
+                        <kbd class="text-[10px] px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-500">Phím 6</kbd>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-0.5">Video CNTT &amp; Tự động hóa, hướng dẫn web trực quan &amp; kho nguồn uy tín</div>
+                </div>
+            </button>
+        </div>
+
+        <!-- Drawer Footer: Chuyển nhanh chế độ xem -->
+        <div class="p-4 border-t border-slate-100 bg-slate-50 space-y-2">
+            <button id="drawer-toggle-view-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                <i class="fa-solid fa-table-columns"></i>
+                <span id="drawer-view-label">Chuyển sang chế độ: Xem Tất Cả</span>
+            </button>
+            <p class="text-[11px] text-slate-400 text-center">TechVision2026 &bull; Báo cáo Chiến lược Số</p>
+        </div>
+    </aside>
+
+    <!-- 2. Trang Bìa (Hero Section) -->
+    <header id="top" class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden bg-slate-950 text-white">
+        <!-- Hình nền Thành phố thông minh & Không gian mạng tương lai -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=2000&q=80" 
+                alt="Thành phố thông minh và không gian mạng tương lai" 
+                decoding="async"
+                onerror="TechVisionApp.handleImageFallback(this, 'TechVision 2026 • Đổi Mới & Tương Lai Số', '0f172a', '3b82f6')"
+                class="w-full h-full object-cover opacity-40"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-950/90 via-brand-950/85 to-slate-950"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-sm font-medium text-blue-200 mb-7 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                Tầm nhìn Chiến lược Quốc gia
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight max-w-4xl mx-auto">
+                Tương Lai Ngành <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-teal-200">CNTT &amp; Tự Động Hóa</span>
+            </h1>
+            
+            <p class="mt-4 max-w-2xl text-lg md:text-xl mx-auto text-blue-100/90 font-light leading-relaxed">
+                Động lực đột phá cho tăng trưởng kinh tế, chuyển đổi số toàn diện và vị thế của Việt Nam trong kỷ nguyên công nghiệp 4.0 giai đoạn 2026 – 2036.
+            </p>
+            
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+                <button type="button" data-tab-target="du-lieu" class="px-8 py-3.5 rounded-xl text-brand-950 font-bold bg-white hover:bg-blue-50 shadow-lg transition-all hover:scale-105 flex items-center gap-2.5">
+                    <i class="fa-solid fa-chart-line text-brand-600"></i>
+                    Xem Dữ Liệu 2026-2036
+                </button>
+                <button type="button" data-tab-target="doi-moi" class="px-8 py-3.5 rounded-xl border border-blue-400/60 bg-white/10 backdrop-blur-sm text-white font-semibold hover:bg-white/20 transition-all flex items-center gap-2.5">
+                    <i class="fa-solid fa-compass text-cyan-300"></i>
+                    Khám phá Phân tích
+                </button>
+                <button type="button" data-tab-target="video-tai-nguyen" class="px-7 py-3.5 rounded-xl border border-cyan-400/50 bg-brand-600/35 backdrop-blur-sm text-cyan-100 font-semibold hover:bg-brand-600/55 transition-all flex items-center gap-2.5">
+                    <i class="fa-solid fa-circle-play text-cyan-300"></i>
+                    Video &amp; Nguồn tham khảo
+                </button>
+            </div>
+
+            <!-- 3 Chỉ số tiêu điểm nhanh -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mt-14 pt-8 border-t border-white/15">
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-cyan-300">165.0 Tỷ$</div>
+                    <div class="text-xs text-blue-200 mt-1">Doanh thu ngành CNTT 2026</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-blue-300">62%</div>
+                    <div class="text-xs text-blue-200 mt-1">Ứng dụng AI/IoT trong Tự động hóa</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300">1.85 Triệu</div>
+                    <div class="text-xs text-blue-200 mt-1">Nhân lực Công nghệ Thông tin</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Hệ Thống Thanh Thẻ Tương Tác (Sticky Interactive Tab Bar + Sliding Pill) -->
+    <div id="tab-bar-anchor" class="sticky top-20 z-30 glass-nav border-b border-slate-200/90 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+                <!-- Danh sách 6 nút Tab với Sliding Active Pill -->
+                <div id="tab-scroll-container" class="relative overflow-x-auto no-scrollbar">
+                    <div id="tab-list" role="tablist" aria-label="Chuyên mục báo cáo" class="relative inline-flex items-center gap-1.5 p-1 bg-slate-100/90 border border-slate-200/80 rounded-2xl min-w-max">
+                        <!-- Thanh trượt chỉ báo động -->
+                        <div id="tab-sliding-pill" aria-hidden="true"></div>
+
+                        <button type="button" role="tab" id="tab-btn-doi-moi" aria-selected="true" aria-controls="panel-doi-moi" data-tab="doi-moi" class="tab-btn active shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-slate-700 hover:text-brand-800 text-sm font-semibold">
+                            <span class="tab-badge px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-xs font-bold transition-colors">01</span>
+                            <span>Đổi mới Đất nước</span>
+                        </button>
+
+                        <button type="button" role="tab" id="tab-btn-xu-huong" aria-selected="false" aria-controls="panel-xu-huong" data-tab="xu-huong" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-slate-700 hover:text-brand-800 text-sm font-semibold">
+                            <span class="tab-badge px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-xs font-bold transition-colors">02</span>
+                            <span>Xu hướng CNTT</span>
+                        </button>
+
+                        <button type="button" role="tab" id="tab-btn-dinh-huong" aria-selected="false" aria-controls="panel-dinh-huong" data-tab="dinh-huong" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-slate-700 hover:text-brand-800 text-sm font-semibold">
+                            <span class="tab-badge px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-xs font-bold transition-colors">03</span>
+                            <span>Kỹ thuật &amp; Tự động hóa</span>
+                        </button>
+
+                        <button type="button" role="tab" id="tab-btn-du-lieu" aria-selected="false" aria-controls="panel-du-lieu" data-tab="du-lieu" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-slate-700 hover:text-brand-800 text-sm font-semibold">
+                            <span class="tab-badge px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-xs font-bold transition-colors">04</span>
+                            <span>Dữ liệu &amp; Dự báo</span>
+                        </button>
+
+                        <button type="button" role="tab" id="tab-btn-he-thong-hoa" aria-selected="false" aria-controls="panel-he-thong-hoa" data-tab="he-thong-hoa" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-slate-700 hover:text-brand-800 text-sm font-semibold">
+                            <span class="tab-badge px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-xs font-bold transition-colors">05</span>
+                            <span>Hệ thống hóa Lịch sử</span>
+                        </button>
+
+                        <button type="button" role="tab" id="tab-btn-video-tai-nguyen" aria-selected="false" aria-controls="panel-video-tai-nguyen" data-tab="video-tai-nguyen" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-slate-700 hover:text-brand-800 text-sm font-semibold">
+                            <span class="tab-badge px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-xs font-bold transition-colors">06</span>
+                            <span>Video &amp; Liên kết</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nút Chuyển Chế Độ: Từng thẻ / Xem tất cả -->
+                <div class="flex items-center justify-between md:justify-end gap-2 shrink-0">
+                    <span class="text-[11px] text-slate-400 hidden xl:inline">Phím tắt: 1–6 / &larr; &rarr;</span>
+                    <button id="view-mode-toggle" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 border border-slate-200/80 text-xs font-semibold transition-all active:scale-95">
+                        <i id="view-mode-icon" class="fa-solid fa-folder-open text-brand-600"></i>
+                        <span id="view-mode-text">Chế độ: Từng thẻ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vùng Chứa Nội Dung Các Thẻ (Main Tab Content Container) -->
+    <main id="tabs-content-wrapper" class="min-h-[65vh] relative">
+
+        <!-- ===================================================================== -->
+        <!-- THẺ 01: BỨC TRANH ĐỔI MỚI ĐẤT NƯỚC (#doi-moi)                         -->
+        <!-- ===================================================================== -->
+        <section id="panel-doi-moi" role="tabpanel" aria-labelledby="tab-btn-doi-moi" data-tab-panel="doi-moi" class="tab-panel is-visible py-16 md:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Thẻ -->
+                <div class="stagger-item text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-widest mb-3">
+                        <i class="fa-solid fa-globe"></i> Thẻ 01 &bull; Toàn cảnh Quốc gia
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Bức Tranh Đổi Mới Đất Nước</h2>
+                    <p class="text-slate-600 text-lg">Chuyển đổi số toàn diện từ chính phủ, doanh nghiệp đến người dân, đặt nền móng cho nền kinh tế số.</p>
+                </div>
+
+                <!-- Banner Hình ảnh Minh họa Đô thị số & Hạ tầng 5G/Data Center -->
+                <div class="stagger-item grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/80 mb-12 shadow-sm">
+                    <div class="lg:col-span-6">
+                        <div class="relative rounded-2xl overflow-hidden shadow-md aspect-[16/10] bg-slate-200 group">
+                            <img 
+                                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80" 
+                                alt="Chuyển đổi số quốc gia và hạ tầng 5G Data Center" 
+                                loading="lazy"
+                                decoding="async"
+                                onerror="TechVisionApp.handleImageFallback(this, 'Chuyển Đổi Số Quốc Gia & Hạ Tầng 5G', '1e3a8a', '93c5fd')"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs">
+                                <span class="bg-brand-700/90 backdrop-blur-md px-3 py-1.5 rounded-lg font-medium">
+                                    <i class="fa-solid fa-tower-broadcast mr-1.5"></i> Hạ tầng 5G &amp; Data Center Quốc gia
+                                </span>
+                                <span class="bg-slate-900/80 backdrop-blur-md px-2.5 py-1 rounded-lg">Make in Vietnam</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="inline-flex items-center gap-2 text-brand-700 font-semibold text-sm">
+                            <i class="fa-solid fa-landmark"></i> Kiến tạo Nền tảng Kinh tế Số Bền vững
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 leading-snug">
+                            Đồng bộ hóa Chính phủ số, Kinh tế số và Xã hội số hướng tới 2026
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Hạ tầng viễn thông 5G và mạng lưới Trung tâm dữ liệu (Data Center) phủ sóng toàn quốc đang tạo bệ phóng vững chắc cho các doanh nghiệp công nghệ khởi nghiệp sáng tạo, đồng thời thu hút dòng vốn FDI chất lượng cao vào lĩnh vực bán dẫn và công nghệ xanh.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 pt-2">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200/80">
+                                <div class="text-brand-700 font-bold text-base">Cognitive Gov</div>
+                                <div class="text-xs text-slate-500 mt-0.5">Chính phủ nhận thức tự động dự báo chính sách</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200/80">
+                                <div class="text-emerald-700 font-bold text-base">Core AI &amp; LLM</div>
+                                <div class="text-xs text-slate-500 mt-0.5">Làm chủ mô hình ngôn ngữ lớn nội địa</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Khối Phân Tích Chiến Lược -->
+                <div class="stagger-item grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Triển vọng -->
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-lg transition-all group">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800">Triển Vọng</h4>
+                        </div>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span>Mục tiêu lọt top khu vực về chỉ số chính phủ điện tử và đổi mới sáng tạo.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span>Hạ tầng 5G và Data Center phủ sóng toàn quốc, tạo động lực cho các startup công nghệ bứt phá.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Lợi ích -->
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-lg transition-all group">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-medal"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800">Lợi Ích</h4>
+                        </div>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span>Thúc đẩy tăng trưởng GDP số, tạo ra hệ sinh thái kinh tế tuần hoàn và minh bạch hóa thủ tục hành chính.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span>Thu hút vốn FDI chất lượng cao, đặc biệt trong mảng bán dẫn và công nghệ xanh.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Khó khăn -->
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-lg transition-all group">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-xl group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800">Khó Khăn &amp; Thách Thức</h4>
+                        </div>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-xmark text-orange-400 mt-1"></i> <span>Sự chênh lệch số (Digital Divide) giữa các vùng miền đô thị và nông thôn.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-xmark text-orange-400 mt-1"></i> <span>Khung pháp lý chưa theo kịp tốc độ phát triển công nghệ mới, đặc biệt về quyền riêng tư dữ liệu.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Dịch chuyển 10 năm tới -->
+                    <div class="bg-brand-900 p-8 rounded-2xl border border-brand-800 shadow-xl hover:shadow-2xl transition-all group relative overflow-hidden text-white">
+                        <div class="absolute -right-4 -top-4 text-brand-800 opacity-50 text-8xl"><i class="fa-solid fa-brain"></i></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 bg-brand-700 text-blue-200 rounded-xl flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-rocket"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-white">Dịch Chuyển Mục Tiêu (2026-2036)</h4>
+                            </div>
+                            <p class="text-blue-100 leading-relaxed mb-3">Dựa trên sự lớn mạnh của AI, trọng tâm đổi mới quốc gia sẽ dịch chuyển hoàn toàn:</p>
+                            <ul class="space-y-2.5 text-blue-200 font-light">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-arrow-right text-brand-400 mt-1"></i> <span><strong>Từ "Chính phủ điện tử" sang "Chính phủ nhận thức" (Cognitive Gov):</strong> AI tự động dự báo chính sách và phân bổ ngân sách xã hội.</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-arrow-right text-brand-400 mt-1"></i> <span><strong>Từ "Thu hút FDI" sang "Làm chủ Core AI":</strong> Đặt mục tiêu tự xây dựng các mô hình ngôn ngữ lớn (LLM) mang bản sắc và pháp lý nội địa.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh điều hướng chuyển tiếp cuối thẻ -->
+                <div class="stagger-item tab-footer-nav mt-14 pt-8 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-3 text-xs">
+                        <span class="text-slate-400 font-medium">Đang xem: Thẻ 01 / 06</span>
+                        <span class="text-slate-300">|</span>
+                        <a href="https://dx.gov.vn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-700 hover:text-brand-800 font-semibold hover:underline">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Cổng Chuyển đổi số Quốc gia (dx.gov.vn)
+                        </a>
+                    </div>
+                    <button type="button" data-tab-target="xu-huong" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm shadow-md transition-all hover:translate-x-1">
+                        <span>Thẻ tiếp theo: 02. Xu hướng CNTT</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- THẺ 02: XU HƯỚNG NGÀNH CÔNG NGHỆ THÔNG TIN (#xu-huong)                -->
+        <!-- ===================================================================== -->
+        <section id="panel-xu-huong" role="tabpanel" aria-labelledby="tab-btn-xu-huong" data-tab-panel="xu-huong" class="tab-panel hidden py-16 md:py-20 bg-slate-50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Thẻ -->
+                <div class="stagger-item text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-widest mb-3">
+                        <i class="fa-solid fa-microchip"></i> Thẻ 02 &bull; Động lực số
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Xu Hướng Ngành Công Nghệ Thông Tin</h2>
+                    <p class="text-slate-600 text-lg">Sự tiến hóa từ mã hóa thủ công sang thế hệ phần mềm tư duy, thiết lập lại các quy tắc của ngành IT.</p>
+                </div>
+
+                <!-- Hình ảnh minh họa Cloud/Data Center & An ninh mạng Zero-Trust -->
+                <div class="stagger-item grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm group">
+                        <div class="aspect-[16/9] overflow-hidden relative bg-slate-900">
+                            <img 
+                                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80" 
+                                alt="Hạ tầng Cloud-Native và Trung tâm Dữ liệu" 
+                                loading="lazy"
+                                decoding="async"
+                                onerror="TechVisionApp.handleImageFallback(this, 'Cloud-Native & Data Center', '1e293b', '60a5fa')"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 bg-brand-700 text-white text-xs font-bold px-3 py-1 rounded-lg">Cloud &amp; Edge</span>
+                            <div class="absolute bottom-3 left-4 right-4 text-white">
+                                <h4 class="font-bold text-lg">Kiến trúc Cloud-Native &amp; Điện toán biên</h4>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Dịch chuyển mạnh mẽ từ gia công phần mềm (Outsourcing) sang phát triển sản phẩm lõi (Product &amp; R&amp;D) trên hạ tầng đám mây phân tán, đáp ứng xử lý dữ liệu AI tốc độ cao.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm group">
+                        <div class="aspect-[16/9] overflow-hidden relative bg-slate-900">
+                            <img 
+                                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80" 
+                                alt="An ninh mạng Zero-Trust và phòng thủ AI" 
+                                loading="lazy"
+                                decoding="async"
+                                onerror="TechVisionApp.handleImageFallback(this, 'Zero-Trust Cybersecurity', '0f172a', '34d399')"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-lg">Zero-Trust Security</span>
+                            <div class="absolute bottom-3 left-4 right-4 text-white">
+                                <h4 class="font-bold text-lg">An toàn thông tin mạng Zero-Trust</h4>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Kiến trúc bảo mật không tin cậy mặc định trở thành tiêu chuẩn bắt buộc để đối phó với các cuộc tấn công mạng tự động hóa bằng trí tuệ nhân tạo (AI-driven cyberattacks).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Khối Phân Tích -->
+                <div class="stagger-item grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Triển vọng -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 hover:border-brand-300 transition-all shadow-sm">
+                        <h4 class="text-xl font-bold text-slate-800 mb-4 border-b border-slate-100 pb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-telescope text-brand-500"></i> Triển Vọng
+                        </h4>
+                        <p class="text-slate-600 mb-3">Ngành IT Việt Nam bứt phá khỏi gia công phần mềm (Outsourcing) thuần túy để chuyển sang Product (sản phẩm) và R&amp;D.</p>
+                        <ul class="list-disc pl-5 text-slate-600 space-y-1.5">
+                            <li>Sự bùng nổ của Cloud-Native và Edge Computing.</li>
+                            <li>An toàn thông tin mạng và kiến trúc Zero-Trust trở thành tiêu chuẩn bắt buộc.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Lợi ích -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 hover:border-brand-300 transition-all shadow-sm">
+                        <h4 class="text-xl font-bold text-slate-800 mb-4 border-b border-slate-100 pb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-emerald-500"></i> Lợi Ích
+                        </h4>
+                        <p class="text-slate-600 mb-3">Công nghệ đem lại biên lợi nhuận cao, không phụ thuộc vào tài nguyên thiên nhiên hay logistics truyền thống.</p>
+                        <ul class="list-disc pl-5 text-slate-600 space-y-1.5">
+                            <li>Tạo ra các doanh nghiệp kỳ lân (Unicorns) mới trong lĩnh vực B2B SaaS.</li>
+                            <li>Giải quyết bài toán tối ưu chi phí vận hành cho mọi ngành nghề khác (Y tế, Giáo dục, Ngân hàng).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Khó khăn -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 hover:border-brand-300 transition-all shadow-sm">
+                        <h4 class="text-xl font-bold text-slate-800 mb-4 border-b border-slate-100 pb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-exclamation text-orange-500"></i> Khó Khăn &amp; Thách Thức
+                        </h4>
+                        <p class="text-slate-600 mb-3">Tốc độ đào thải công nghệ quá nhanh khiến nguồn nhân lực truyền thống dễ bị tụt hậu.</p>
+                        <ul class="list-disc pl-5 text-slate-600 space-y-1.5">
+                            <li>Thiếu hụt trầm trọng kỹ sư cấp cao: Data Scientist, AI Architect, Cloud Security.</li>
+                            <li>Nguy cơ mất an toàn dữ liệu và tấn công mạng bằng AI (AI-driven cyberattacks).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Dịch chuyển 10 năm tới -->
+                    <div class="bg-white p-8 rounded-2xl border-2 border-brand-500 shadow-md relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-brand-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-bl-xl">Tác động của AI</div>
+                        <h4 class="text-xl font-bold text-brand-700 mb-4 border-b border-brand-100 pb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-microchip"></i> Dịch Chuyển Mục Tiêu (2026-2036)
+                        </h4>
+                        <p class="text-slate-700 font-medium mb-3">Ngành IT sẽ trải qua cuộc tái cấu trúc toàn diện do GenAI:</p>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-code-branch text-brand-500 mt-1"></i> <span><strong>Cái chết của Coder truyền thống:</strong> Trọng tâm nhân sự dịch chuyển từ "viết mã" (coding) sang "Kỹ thuật lệnh" (Prompt Engineering) và "Kiểm định AI" (AI Auditing). AI sẽ tự sinh ra phần mềm.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-network-wired text-brand-500 mt-1"></i> <span><strong>Hệ sinh thái Agentic AI:</strong> Chuyển từ phần mềm thụ động sang hệ thống các "AI Agents" tự giao tiếp, đàm phán và giải quyết các bài toán kinh doanh phức tạp không cần con người can thiệp.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Thanh điều hướng chuyển tiếp cuối thẻ -->
+                <div class="stagger-item tab-footer-nav mt-14 pt-8 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <button type="button" data-tab-target="doi-moi" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition-all hover:-translate-x-1">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Thẻ trước: 01. Đổi mới Đất nước</span>
+                    </button>
+                    <a href="https://aiindex.stanford.edu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-brand-700 hover:text-brand-800 font-semibold hover:underline">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Báo cáo Stanford AI Index
+                    </a>
+                    <button type="button" data-tab-target="dinh-huong" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm shadow-md transition-all hover:translate-x-1">
+                        <span>Thẻ tiếp theo: 03. Kỹ thuật &amp; Tự động hóa</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- THẺ 03: KỸ THUẬT & TỰ ĐỘNG HÓA + ĐỊNH HƯỚNG 2026 (#dinh-huong)        -->
+        <!-- ===================================================================== -->
+        <section id="panel-dinh-huong" role="tabpanel" aria-labelledby="tab-btn-dinh-huong" data-tab-panel="dinh-huong" class="tab-panel hidden py-16 md:py-20 bg-slate-900 text-white relative overflow-hidden">
+            <!-- Abstract Shapes -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-brand-700 rounded-full blur-3xl opacity-20 transform translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-600 rounded-full blur-3xl opacity-20 transform -translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <!-- Header Thẻ -->
+                <div class="stagger-item text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold uppercase tracking-widest mb-3">
+                        <i class="fa-solid fa-robot"></i> Thẻ 03 &bull; Thực thi &amp; Sản xuất
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Kỹ Thuật &amp; Tự Động Hóa</h2>
+                    <p class="text-slate-300 text-lg">Sự hội tụ của phần cứng thông minh, Robot học và AI để tạo ra nhà máy không bóng người và chiến lược phát triển bền vững.</p>
+                </div>
+
+                <!-- Hình ảnh minh họa Robot cộng tác (Cobots), Vi mạch bán dẫn & Nhà máy thông minh -->
+                <div class="stagger-item grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="relative rounded-2xl overflow-hidden border border-slate-700 group aspect-[16/11] bg-slate-800">
+                        <img 
+                            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=850&q=80" 
+                            alt="Robot cộng tác Cobots trong nhà máy thông minh" 
+                            loading="lazy"
+                            decoding="async"
+                            onerror="TechVisionApp.handleImageFallback(this, 'Cobots & Smart Factory', '0f172a', '38bdf8')"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+                        <div class="absolute bottom-0 p-5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Cobots</span>
+                            <h4 class="text-base font-bold text-white mt-0.5">Robot Cộng Tác Thông Minh</h4>
+                            <p class="text-xs text-slate-300 mt-1">Vận hành an toàn song hành cùng con người trên dây chuyền SMEs.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative rounded-2xl overflow-hidden border border-slate-700 group aspect-[16/11] bg-slate-800">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=850&q=80" 
+                            alt="Vi mạch bán dẫn và phần cứng IIoT" 
+                            loading="lazy"
+                            decoding="async"
+                            onerror="TechVisionApp.handleImageFallback(this, 'Semiconductors & IIoT', '0f172a', '60a5fa')"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+                        <div class="absolute bottom-0 p-5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Semiconductors &amp; IIoT</span>
+                            <h4 class="text-base font-bold text-white mt-0.5">Vi Mạch Bán Dẫn &amp; Cảm Biến Biên</h4>
+                            <p class="text-xs text-slate-300 mt-1">Trái tim phần cứng cho điều khiển tự chủ và thu thập dữ liệu thời gian thực.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative rounded-2xl overflow-hidden border border-slate-700 group aspect-[16/11] bg-slate-800">
+                        <img 
+                            src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=850&q=80" 
+                            alt="Nhà máy thông minh tự chủ Digital Twin" 
+                            loading="lazy"
+                            decoding="async"
+                            onerror="TechVisionApp.handleImageFallback(this, 'Digital Twin Factory', '0f172a', '34d399')"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+                        <div class="absolute bottom-0 p-5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Digital Twin</span>
+                            <h4 class="text-base font-bold text-white mt-0.5">Nhà Máy Thông Minh Tự Chủ</h4>
+                            <p class="text-xs text-slate-300 mt-1">Mô phỏng bản sao số toàn diện giúp tối ưu năng lượng và triệt tiêu lỗi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phần A: 4 Khối Phân Tích Kỹ Thuật & Tự Động Hóa -->
+                <div class="stagger-item grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
+                    <!-- Triển vọng -->
+                    <div class="bg-slate-800/60 backdrop-blur-sm p-8 rounded-2xl border border-slate-700 hover:border-slate-500 transition-all">
+                        <h4 class="text-xl font-bold text-white mb-4 flex items-center gap-2.5"><i class="fa-solid fa-industry text-blue-400"></i> Triển Vọng</h4>
+                        <p class="text-slate-300 leading-relaxed mb-3">Tự động hóa thâm nhập sâu vào khối doanh nghiệp vừa và nhỏ (SMEs) thay vì chỉ dành cho các tập đoàn lớn.</p>
+                        <ul class="list-disc pl-5 text-slate-400 space-y-1.5">
+                            <li>Xu hướng sử dụng Cobot (Robot cộng tác) song hành cùng con người trên dây chuyền.</li>
+                            <li>Sự trỗi dậy của IIoT (Internet vạn vật trong công nghiệp) và Điện toán biên (Edge Computing).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Lợi ích -->
+                    <div class="bg-slate-800/60 backdrop-blur-sm p-8 rounded-2xl border border-slate-700 hover:border-slate-500 transition-all">
+                        <h4 class="text-xl font-bold text-white mb-4 flex items-center gap-2.5"><i class="fa-solid fa-leaf text-green-400"></i> Lợi Ích</h4>
+                        <p class="text-slate-300 leading-relaxed mb-3">Đóng góp trực tiếp vào mục tiêu Net Zero và cải thiện năng suất vượt bậc.</p>
+                        <ul class="list-disc pl-5 text-slate-400 space-y-1.5">
+                            <li>Giảm tỷ lệ lỗi (Defect rate) xuống mức gần bằng 0 nhờ Machine Vision kiểm tra quang học.</li>
+                            <li>Tối ưu hóa năng lượng, nguyên liệu và nâng cao độ an toàn lao động trong môi trường độc hại.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Khó khăn -->
+                    <div class="bg-slate-800/60 backdrop-blur-sm p-8 rounded-2xl border border-slate-700 hover:border-slate-500 transition-all">
+                        <h4 class="text-xl font-bold text-white mb-4 flex items-center gap-2.5"><i class="fa-solid fa-link-slash text-orange-400"></i> Khó Khăn &amp; Thách Thức</h4>
+                        <p class="text-slate-300 leading-relaxed mb-3">Quá trình chuyển đổi từ phần cứng cơ khí cũ (Legacy systems) sang hệ thống thông minh tốn kém và nhiều rủi ro.</p>
+                        <ul class="list-disc pl-5 text-slate-400 space-y-1.5">
+                            <li>Chi phí đầu tư ban đầu (CAPEX) cho tự động hóa vẫn là rào cản lớn.</li>
+                            <li>Đứt gãy chuỗi cung ứng chip vi mạch và linh kiện tự động hóa toàn cầu.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Dịch chuyển 10 năm tới -->
+                    <div class="bg-gradient-to-br from-brand-900 to-slate-800 p-8 rounded-2xl border border-brand-500 shadow-2xl relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 text-brand-600 opacity-30 text-9xl"><i class="fa-solid fa-robot"></i></div>
+                        <div class="relative z-10">
+                            <h4 class="text-xl font-bold text-brand-300 mb-4 flex items-center gap-2.5"><i class="fa-solid fa-forward-fast text-brand-400"></i> Dịch Chuyển Mục Tiêu (2026-2036)</h4>
+                            <p class="text-slate-200 mb-4">Trí tuệ nhân tạo sẽ biến khái niệm "Tự động hóa" (Automation) thành "Tự chủ" (Autonomy):</p>
+                            <ul class="space-y-3 text-slate-300">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-gears text-brand-400 mt-1"></i>
+                                    <span><strong>Hệ thống tự nhận thức (Self-Optimizing):</strong> Máy móc tự phân tích nguyên vật liệu, nhiệt độ môi trường và tự điều chỉnh thông số hoạt động để đạt tối ưu.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-toolbox text-brand-400 mt-1"></i>
+                                    <span><strong>Bảo trì dự đoán triệt để (Zero-Downtime):</strong> AI dự đoán hỏng hóc và tự động lên lịch bảo trì, đặt hàng linh kiện thay thế trước khi sự cố xảy ra thông qua Bản sao số (Digital Twin).</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phần B: 3 Trụ Cột Định Hướng Phát Triển Chuyên Sâu 2026 -->
+                <div class="stagger-item bg-brand-950/80 border border-brand-700/60 rounded-3xl p-8 md:p-10 shadow-xl">
+                    <div class="mb-10">
+                        <span class="text-xs font-bold text-blue-300 uppercase tracking-widest block mb-2">Chiến lược 2026</span>
+                        <h3 class="text-2xl md:text-3xl font-bold text-white">Định Hướng Phát Triển Chuyên Sâu</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Trụ cột 1 -->
+                        <div class="border-t border-white/20 pt-6">
+                            <div class="text-3xl text-green-400 mb-4"><i class="fa-solid fa-leaf"></i></div>
+                            <h4 class="text-xl font-bold mb-3 text-white">Tự Động Hóa Xanh (Green Automation)</h4>
+                            <p class="text-blue-100/90 text-sm leading-relaxed">
+                                Tích hợp các tiêu chuẩn ESG (Môi trường, Xã hội và Quản trị). Các hệ thống tự động hóa thế hệ mới được thiết kế để tiêu thụ ít năng lượng nhất, giảm hao phí nguyên vật liệu và quản lý vòng đời sản phẩm bền vững.
+                            </p>
+                        </div>
+                        <!-- Trụ cột 2 -->
+                        <div class="border-t border-white/20 pt-6">
+                            <div class="text-3xl text-amber-400 mb-4"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                            <h4 class="text-xl font-bold mb-3 text-white">Bảo Trì Dự Đoán (Predictive Maintenance)</h4>
+                            <p class="text-blue-100/90 text-sm leading-relaxed">
+                                Chuyển từ bảo trì phản ứng sang bảo trì dự đoán. Nhờ cảm biến rung động, nhiệt độ kết hợp AI phân tích, hệ thống sẽ cảnh báo thiết bị hỏng hóc trước khi nó xảy ra, giúp nhà máy đạt tỷ lệ thời gian hoạt động (Uptime) lên tới 99.9%.
+                            </p>
+                        </div>
+                        <!-- Trụ cột 3 -->
+                        <div class="border-t border-white/20 pt-6">
+                            <div class="text-3xl text-cyan-400 mb-4"><i class="fa-solid fa-users-gear"></i></div>
+                            <h4 class="text-xl font-bold mb-3 text-white">Nhân Lực Chất Lượng Cao</h4>
+                            <p class="text-blue-100/90 text-sm leading-relaxed">
+                                Khi máy móc đảm nhận công việc lặp đi lặp lại, định hướng giáo dục tập trung đào tạo kỹ sư điều khiển, chuyên gia phân tích dữ liệu và kỹ sư AI. Con người chuyển sang vai trò giám sát, thiết kế và quản trị chiến lược hệ thống.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh điều hướng chuyển tiếp cuối thẻ -->
+                <div class="stagger-item tab-footer-nav mt-14 pt-8 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-4">
+                    <button type="button" data-tab-target="xu-huong" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-sm transition-all hover:-translate-x-1">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Thẻ trước: 02. Xu hướng CNTT</span>
+                    </button>
+                    <a href="https://ifr.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-cyan-300 hover:text-cyan-200 font-semibold hover:underline">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Liên đoàn Robot Quốc tế (IFR)
+                    </a>
+                    <button type="button" data-tab-target="du-lieu" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-lg transition-all hover:translate-x-1">
+                        <span>Thẻ tiếp theo: 04. Dữ liệu &amp; Dự báo</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- THẺ 04: DỮ LIỆU & DỰ BÁO TĂNG TRƯỞNG (#du-lieu)                       -->
+        <!-- ===================================================================== -->
+        <section id="panel-du-lieu" role="tabpanel" aria-labelledby="tab-btn-du-lieu" data-tab-panel="du-lieu" class="tab-panel hidden py-16 md:py-20 bg-slate-50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Thẻ -->
+                <div class="stagger-item text-center max-w-3xl mx-auto mb-14">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-widest mb-3">
+                        <i class="fa-solid fa-chart-column"></i> Thẻ 04 &bull; Phân Tích Số Liệu (2023 – 2036)
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Dữ Liệu &amp; Dự Báo Tăng Trưởng</h2>
+                    <p class="text-slate-600 text-lg">Các số liệu dự báo về quy mô thị trường, doanh thu công nghiệp ICT, chi tiêu toàn cầu và sự dịch chuyển nhân sự do bùng nổ Trí tuệ Nhân tạo.</p>
+                </div>
+
+                <!-- Nhóm 1: Giao điểm Tương lai (2026 - 2036) -->
+                <div class="stagger-item grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Biểu đồ 1: Line Chart AI-Native vs Traditional -->
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <h4 class="text-lg sm:text-xl font-bold text-slate-800">Tăng trưởng: Phát triển AI-Native vs Truyền thống</h4>
+                            <span class="shrink-0 px-2.5 py-1 text-xs font-semibold bg-blue-50 text-blue-700 rounded-md">2026–2036</span>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-6">Đơn vị: Tỷ USD ($45B &rarr; $600B vs $350B &rarr; $90B)</p>
+                        <div class="chart-container">
+                            <canvas id="aiNativeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ 2: Bar Chart Adoption Rate -->
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <h4 class="text-lg sm:text-xl font-bold text-slate-800">Tỷ lệ áp dụng: Smart Factory, IIoT &amp; Cobots</h4>
+                            <span class="shrink-0 px-2.5 py-1 text-xs font-semibold bg-indigo-50 text-indigo-700 rounded-md">2026–2036</span>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-6">Mức độ thâm nhập tại các Doanh nghiệp sản xuất (%)</p>
+                        <div class="chart-container">
+                            <canvas id="adoptionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhóm 2: Biểu đồ Doughnut Nhu cầu Kỹ năng Nhân lực 2036 -->
+                <div class="stagger-item bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5">
+                            <h4 class="text-xl font-bold text-slate-800 mb-1 text-center">Nhu cầu Kỹ năng Nhân lực (2036)</h4>
+                            <p class="text-sm text-slate-500 mb-4 text-center">Sự dịch chuyển do tác động của AI</p>
+                            <div class="relative h-64 w-full">
+                                <canvas id="workforceChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 space-y-4">
+                            <span class="inline-block px-3 py-1 bg-brand-50 text-brand-700 text-xs font-bold rounded-full uppercase">Dự báo Cấu trúc Kỹ năng 2036</span>
+                            <h4 class="text-2xl font-bold text-slate-900">90% Nhu Cầu Tập Trung Vào Quản Trị AI &amp; Kiến Trúc Hệ Thống</h4>
+                            <p class="text-slate-600 leading-relaxed">
+                                Khi AI tự động hóa phần lớn các tác vụ viết mã và vận hành lặp lại, nguồn nhân lực công nghệ cao dịch chuyển mạnh mẽ sang điều phối mô hình AI, kiểm định chất lượng và thiết kế chiến lược hệ thống.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                                <div class="p-4 rounded-xl bg-blue-50/80 border border-blue-100">
+                                    <div class="text-2xl font-extrabold text-brand-700">55%</div>
+                                    <div class="text-xs font-semibold text-slate-700 mt-1">Quản trị AI / Prompting</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-sky-50/80 border border-sky-100">
+                                    <div class="text-2xl font-extrabold text-sky-700">35%</div>
+                                    <div class="text-xs font-semibold text-slate-700 mt-1">Thiết kế Hệ thống / Strategy</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-100 border border-slate-200">
+                                    <div class="text-2xl font-extrabold text-slate-600">10%</div>
+                                    <div class="text-xs font-semibold text-slate-600 mt-1">Công việc thủ công / Lặp lại</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhóm 3: Doanh thu ICT Việt Nam & Chi tiêu Toàn cầu (2023 - 2026) -->
+                <div class="stagger-item grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Biểu đồ 4: Doanh thu Công nghiệp ICT Việt Nam -->
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <h4 class="text-lg sm:text-xl font-bold text-slate-800">Doanh thu Công nghiệp ICT Việt Nam</h4>
+                            <span class="shrink-0 px-2.5 py-1 text-xs font-semibold bg-emerald-50 text-emerald-700 rounded-md">2023–2026</span>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-6">Đơn vị: Tỷ USD (138.5 &rarr; 148.0 &rarr; 156.5 &rarr; 165.0 Tỷ USD)</p>
+                        <div class="chart-container">
+                            <canvas id="ictRevenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ 5: Chi tiêu CNTT & Tự động hóa Toàn cầu -->
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <h4 class="text-lg sm:text-xl font-bold text-slate-800">Chi tiêu CNTT &amp; Tự động hóa Toàn cầu</h4>
+                            <span class="shrink-0 px-2.5 py-1 text-xs font-semibold bg-cyan-50 text-cyan-700 rounded-md">2023–2026</span>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-6">Đơn vị: Nghìn tỷ USD (4.7 &rarr; 5.1 &rarr; 5.5 &rarr; 6.0 Nghìn tỷ USD)</p>
+                        <div class="chart-container">
+                            <canvas id="globalSpendingChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh điều hướng chuyển tiếp cuối thẻ -->
+                <div class="stagger-item tab-footer-nav mt-14 pt-8 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <button type="button" data-tab-target="dinh-huong" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition-all hover:-translate-x-1">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Thẻ trước: 03. Kỹ thuật &amp; Tự động hóa</span>
+                    </button>
+                    <a href="https://www.weforum.org/reports/the-future-of-jobs-report-2025/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-brand-700 hover:text-brand-800 font-semibold hover:underline">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> WEF: Báo cáo Tương lai Việc làm
+                    </a>
+                    <button type="button" data-tab-target="he-thong-hoa" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm shadow-md transition-all hover:translate-x-1">
+                        <span>Thẻ tiếp theo: 05. Hệ thống hóa Lịch sử</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- THẺ 05: HỆ THỐNG HÓA SỐ LIỆU & TIẾN TRÌNH LỊCH SỬ (#he-thong-hoa)     -->
+        <!-- ===================================================================== -->
+        <section id="panel-he-thong-hoa" role="tabpanel" aria-labelledby="tab-btn-he-thong-hoa" data-tab-panel="he-thong-hoa" class="tab-panel hidden py-16 md:py-20 bg-white border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Thẻ -->
+                <div class="stagger-item text-center max-w-3xl mx-auto mb-14">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-widest mb-3">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Thẻ 05 &bull; Hồ Sơ Lịch Sử 26 Năm (2000 – 2026)
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Hệ Thống Hóa Số Liệu &amp; Tiến Trình Lịch Sử</h2>
+                    <p class="text-slate-600 text-lg">Hành trình bứt phá ngoạn mục của ngành Công nghệ Thông tin và Kỹ thuật Tự động hóa tại Việt Nam qua hơn 2 thập kỷ.</p>
+                </div>
+
+                <!-- PHẦN 1: NGÀNH CÔNG NGHỆ THÔNG TIN -->
+                <div class="stagger-item mb-20">
+                    <h4 class="text-2xl font-bold text-brand-900 mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </span>
+                        Bảng 1: Thống kê vĩ mô ngành Công nghệ Thông tin (2000 – 2026)
+                    </h4>
+
+                    <div class="overflow-x-auto bg-white rounded-2xl shadow-sm border border-slate-200 mb-5">
+                        <table class="w-full text-left border-collapse min-w-[700px]">
+                            <thead>
+                                <tr class="bg-brand-900 text-white">
+                                    <th class="px-6 py-4 font-bold uppercase text-xs tracking-wider">Giai đoạn / Năm</th>
+                                    <th class="px-6 py-4 font-bold uppercase text-xs tracking-wider">Doanh thu (Tỷ USD)</th>
+                                    <th class="px-6 py-4 font-bold uppercase text-xs tracking-wider">Đóng góp GDP (%)</th>
+                                    <th class="px-6 py-4 font-bold uppercase text-xs tracking-wider">Số lượng lao động</th>
+                                    <th class="px-6 py-4 font-bold uppercase text-xs tracking-wider">Trọng tâm Công nghệ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-700 divide-y divide-slate-100 text-sm">
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4 font-semibold text-slate-900">Năm 2000</td>
+                                    <td class="px-6 py-4">~ 0.3</td>
+                                    <td class="px-6 py-4">&lt; 0.5%</td>
+                                    <td class="px-6 py-4">~ 10,000</td>
+                                    <td class="px-6 py-4">Phần mềm quản lý cục bộ, cấu hình mạng cơ bản</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4 font-semibold text-slate-900">Năm 2010</td>
+                                    <td class="px-6 py-4">2.0</td>
+                                    <td class="px-6 py-4">~ 2.0%</td>
+                                    <td class="px-6 py-4">~ 250,000</td>
+                                    <td class="px-6 py-4">Bùng nổ gia công phần mềm (Outsourcing), băng thông rộng</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4 font-semibold text-slate-900">Năm 2019</td>
+                                    <td class="px-6 py-4">112.5</td>
+                                    <td class="px-6 py-4">14.3%</td>
+                                    <td class="px-6 py-4">~ 1,030,000</td>
+                                    <td class="px-6 py-4">Mobile App, sản xuất phần cứng FDI quy mô lớn, Startup số</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4 font-semibold text-slate-900">Năm 2023</td>
+                                    <td class="px-6 py-4">138.5</td>
+                                    <td class="px-6 py-4">15.0%</td>
+                                    <td class="px-6 py-4">~ 1,500,000</td>
+                                    <td class="px-6 py-4">Điện toán đám mây (Cloud), Chuyển đổi số, TMĐT</td>
+                                </tr>
+                                <tr class="bg-brand-50/80 hover:bg-brand-50 transition-colors">
+                                    <td class="px-6 py-4 font-bold text-brand-700">Nay (2026 - Ước tính)</td>
+                                    <td class="px-6 py-4 font-bold text-brand-700">165.0</td>
+                                    <td class="px-6 py-4 font-bold text-brand-700">~ 16.5%</td>
+                                    <td class="px-6 py-4 font-bold text-brand-700">~ 1,850,000</td>
+                                    <td class="px-6 py-4 font-bold text-brand-700">Trí tuệ Nhân tạo (GenAI), Data Center, Cloud-Native</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Hộp chú thích phân tích chi tiết CNTT -->
+                    <div class="bg-blue-50/70 p-5 rounded-2xl border border-blue-100 flex gap-4 mb-6">
+                        <div class="text-blue-600 mt-1"><i class="fa-solid fa-circle-info text-xl"></i></div>
+                        <div>
+                            <h5 class="font-bold text-brand-900 mb-1">Chú thích số liệu CNTT:</h5>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Từ năm 2000 đến 2019, <strong>doanh thu ngành CNTT đã tăng trưởng đột phá gần 400 lần</strong>. Sự tăng trưởng thần tốc này trong giai đoạn 2010–2019 phần lớn nhờ vào nguồn vốn FDI khổng lồ mảng công nghiệp phần cứng (tiêu biểu như Samsung, Intel). Tuy nhiên, từ năm 2023 đến nay (2026), cơ cấu đang dịch chuyển mạnh mẽ sang mảng phần mềm, dịch vụ IT và đặc biệt là kinh tế nền tảng số, mang lại biên lợi nhuận cao hơn và giá trị thặng dư nội địa bền vững hơn.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ đường lịch sử CNTT -->
+                    <div class="bg-slate-50 p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <h5 class="text-lg font-bold text-slate-800 mb-3 text-center">Biểu đồ Tăng trưởng Doanh thu CNTT (Tỷ USD)</h5>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="historyITChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHẦN 2: NGÀNH KỸ THUẬT TỰ ĐỘNG HÓA -->
+                <div class="stagger-item">
+                    <h4 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-robot"></i>
+                        </span>
+                        Bảng 2: Thống kê quy mô ngành Kỹ thuật Tự động hóa (2000 – 2026)
+                    </h4>
+
+                    <div class="overflow-x-auto bg-white rounded-2xl shadow-sm border border-slate-200 mb-5">
+                        <table class="w-full text-left border-collapse min-w-[700px]">
+                            <thead>
+                                <tr class="bg-emerald-800 text-white">
+                                    <th class="px-6 py-4 font-bold uppercase text-xs tracking-wider">Giai đoạn / Năm</th>
+                                    <th class="px-6 py-4 font-bold uppercase text-xs tracking-wider">Quy mô thị trường (Triệu USD)</th>
+                                    <th class="px-6 py-4 font-bold uppercase text-xs tracking-wider">Robot công nghiệp (Ước tính)</th>
+                                    <th class="px-6 py-4 font-bold uppercase text-xs tracking-wider">Mức độ ứng dụng AI/IoT (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-700 divide-y divide-slate-100 text-sm">
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-slate-900">Năm 2000</td>
+                                    <td class="px-6 py-4">~ 50</td>
+                                    <td class="px-6 py-4">&lt; 100 đơn vị</td>
+                                    <td class="px-6 py-4">0%</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-slate-900">Năm 2010</td>
+                                    <td class="px-6 py-4">350</td>
+                                    <td class="px-6 py-4">~ 1,500 đơn vị</td>
+                                    <td class="px-6 py-4">&lt; 2%</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-slate-900">Năm 2019</td>
+                                    <td class="px-6 py-4">1,250</td>
+                                    <td class="px-6 py-4">~ 15,000 đơn vị</td>
+                                    <td class="px-6 py-4">15%</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-slate-900">Năm 2023</td>
+                                    <td class="px-6 py-4">2,800</td>
+                                    <td class="px-6 py-4">~ 32,000 đơn vị</td>
+                                    <td class="px-6 py-4">35%</td>
+                                </tr>
+                                <tr class="bg-emerald-50/80 hover:bg-emerald-50 transition-colors">
+                                    <td class="px-6 py-4 font-bold text-emerald-800">Nay (2026 - Ước tính)</td>
+                                    <td class="px-6 py-4 font-bold text-emerald-800">4,500</td>
+                                    <td class="px-6 py-4 font-bold text-emerald-800">~ 55,000 đơn vị</td>
+                                    <td class="px-6 py-4 font-bold text-emerald-800">62%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Chú thích số liệu Tự động hóa -->
+                    <div class="bg-emerald-50/70 p-5 rounded-2xl border border-emerald-100 flex gap-4 mb-6">
+                        <div class="text-emerald-600 mt-1"><i class="fa-solid fa-lightbulb text-xl"></i></div>
+                        <div>
+                            <h5 class="font-bold text-emerald-900 mb-1">Chú thích số liệu Tự động hóa:</h5>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Thập niên 2000 – 2010, Việt Nam chủ yếu nhập khẩu dây chuyền cơ khí cơ bản (cơ giới hóa). Sự thay đổi chất lượng bắt đầu từ 2019 khi làn sóng FDI công nghệ cao đổ bộ. Đặc biệt, từ năm 2023 đến nay, <strong>ngành đang trải qua bước nhảy vọt từ tự động hóa truyền thống sang sản xuất thông minh (Smart Manufacturing)</strong>. Mức độ ứng dụng IoT và AI tăng vọt (đạt 62% vào 2026), tập trung vào thu thập dữ liệu thời gian thực (Real-time data) và tối ưu hóa năng suất bằng Machine Learning, mở ra kỷ nguyên của nhà máy không bóng người.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ đường quy mô thị trường Tự động hóa -->
+                    <div class="bg-slate-50 p-6 rounded-2xl shadow-sm border border-slate-200 mb-10">
+                        <h5 class="text-lg font-bold text-slate-800 mb-3 text-center">Biểu đồ Quy mô Thị trường Tự động hóa (Triệu USD)</h5>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="historyAutoChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Bảng 3: Tiến trình Các Giai Đoạn Công Nghệ Tự Động Hóa (2000 - 2026) -->
+                    <h4 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2.5">
+                        <i class="fa-solid fa-gears text-brand-600"></i> Bảng 3: Lộ trình Tiến hóa Công nghệ Kỹ thuật Tự động hóa (2000 – 2026)
+                    </h4>
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-5">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-slate-600 min-w-[750px]">
+                                <thead class="text-xs text-white uppercase bg-slate-800">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-4 whitespace-nowrap">Giai đoạn</th>
+                                        <th scope="col" class="px-6 py-4 min-w-[250px]">Điểm nhấn Công nghệ</th>
+                                        <th scope="col" class="px-6 py-4 min-w-[200px]">Quy mô / Mức độ ứng dụng</th>
+                                        <th scope="col" class="px-6 py-4 min-w-[200px]">Lĩnh vực Trọng tâm</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="px-6 py-4 font-semibold text-slate-900 whitespace-nowrap">2000 - 2005</td>
+                                        <td class="px-6 py-4">Tự động hóa bằng Relay, Vi mạch đơn giản, Cơ cấu khí nén cơ khí.</td>
+                                        <td class="px-6 py-4">Áp dụng rời rạc, mức độ nhỏ lẻ ở các phân xưởng. Thiếu tính liên kết.</td>
+                                        <td class="px-6 py-4">Dệt may, Khai thác mỏ, Chế biến thực phẩm cơ bản.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="px-6 py-4 font-semibold text-slate-900 whitespace-nowrap">2006 - 2012</td>
+                                        <td class="px-6 py-4">Trình điều khiển PLC phổ cập, Giao diện HMI, Hệ thống SCADA giám sát.</td>
+                                        <td class="px-6 py-4">Bán tự động (Semi-automated), dây chuyền theo kịch bản cứng.</td>
+                                        <td class="px-6 py-4">Sản xuất xi măng, Lắp ráp điện tử sơ khai, Bao bì, Nhựa.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="px-6 py-4 font-semibold text-slate-900 whitespace-nowrap">2013 - 2019</td>
+                                        <td class="px-6 py-4">Cánh tay Robot công nghiệp (Robotic Arm), Cảm biến IoT thông minh.</td>
+                                        <td class="px-6 py-4">Tự động hóa toàn phần (Fully-automated), Tích hợp chuỗi cung ứng ERP.</td>
+                                        <td class="px-6 py-4">Sản xuất điện thoại di động (FDI), Ô tô, Linh kiện phụ trợ.</td>
+                                    </tr>
+                                    <tr class="bg-slate-100/90 hover:bg-slate-200/70 transition-colors">
+                                        <td class="px-6 py-4 font-bold text-slate-900 whitespace-nowrap">2020 - 2026</td>
+                                        <td class="px-6 py-4 font-medium text-slate-900">Digital Twin (Bản sao số), Machine Vision (Thị giác máy tính), Robot cộng tác (Cobot), AI tối ưu hóa.</td>
+                                        <td class="px-6 py-4 font-medium text-slate-900">Nhà máy thông minh (Smart Factory), Tự chủ hệ thống (Autonomous operations).</td>
+                                        <td class="px-6 py-4 font-medium text-slate-900">Bán dẫn, Vi mạch (Chip), Năng lượng tái tạo, Lắp ráp Xe điện (EV).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Hộp Khảo sát & Đánh giá -->
+                    <div class="flex items-start gap-3.5 text-sm text-slate-600 bg-slate-100 p-5 rounded-2xl border border-slate-200">
+                        <i class="fa-solid fa-clipboard-check text-slate-700 text-lg mt-0.5"></i>
+                        <p class="leading-relaxed">
+                            <strong>Khảo sát &amp; Đánh giá:</strong> Chu kỳ đổi mới thiết bị tự động hóa đã rút ngắn từ 10 năm/lần xuống còn 3–5 năm/lần. Đặc biệt ở giai đoạn 2020 – 2026, rào cản chi phí phần cứng giảm đáng kể, cho phép các doanh nghiệp vừa và nhỏ (SMEs) dễ dàng tiếp cận Robot cộng tác (Cobots) và hệ thống kiểm soát chất lượng bằng AI. Sự gia nhập của các nhà sản xuất xe điện nội địa và ngành công nghiệp bán dẫn chính là cú hích lớn nhất cho các quy trình độ chính xác cao.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Thanh điều hướng chuyển tiếp cuối thẻ -->
+                <div class="stagger-item tab-footer-nav mt-14 pt-8 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <button type="button" data-tab-target="du-lieu" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition-all hover:-translate-x-1">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Thẻ trước: 04. Dữ liệu &amp; Dự báo</span>
+                    </button>
+                    <a href="https://www.most.gov.vn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-brand-700 hover:text-brand-800 font-semibold hover:underline">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Bộ Khoa học và Công nghệ (most.gov.vn)
+                    </a>
+                    <button type="button" data-tab-target="video-tai-nguyen" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm shadow-md transition-all hover:translate-x-1">
+                        <span>Thẻ tiếp theo: 06. Video &amp; Liên kết</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- THẺ 06: VIDEO CHUYÊN ĐỀ & HỆ THỐNG LIÊN KẾT THAM KHẢO (#video-tai-nguyen) -->
+        <!-- ===================================================================== -->
+        <section id="panel-video-tai-nguyen" role="tabpanel" aria-labelledby="tab-btn-video-tai-nguyen" data-tab-panel="video-tai-nguyen" class="tab-panel hidden py-16 md:py-20 bg-slate-50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Thẻ -->
+                <div class="stagger-item text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold uppercase tracking-widest mb-3">
+                        <i class="fa-solid fa-clapperboard"></i> Thẻ 06 &bull; Đa Phương Tiện &amp; Nguồn Tri Thức
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Video Chuyên Đề &amp; Hệ Thống Liên Kết</h2>
+                    <p class="text-slate-600 text-lg">Tổng hợp video phân tích xu hướng CNTT &amp; Tự động hóa tương lai, trình phát video tương tác hướng dẫn sử dụng website và kho đường dẫn tham khảo chiến lược.</p>
+                </div>
+
+                <!-- KHỐI 1: TRÌNH PHÁT VIDEO ĐA CHẾ ĐỘ (16:9 CINEMA PLAYER) -->
+                <div class="stagger-item bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-800 shadow-2xl mb-14 text-white">
+                    <!-- Thanh chọn nguồn Video -->
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 mb-6 border-b border-slate-800">
+                        <div>
+                            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-400 mb-1">
+                                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                                Trình Phát Đa Phương Tiện 16:9
+                            </div>
+                            <h3 id="video-active-title" class="text-xl sm:text-2xl font-bold text-white">
+                                10 công nghệ định hình thế giới năm 2026 | VTV24
+                            </h3>
+                        </div>
+
+                        <!-- 3 Nút chuyển nguồn phát -->
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-video-source="yt-2026" class="video-source-btn active px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 shadow-md">
+                                <i class="fa-brands fa-youtube text-rose-300"></i>
+                                <span>1. Công nghệ 2026 (VTV24)</span>
+                            </button>
+                            <button type="button" data-video-source="yt-ai-work" class="video-source-btn px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold transition-all flex items-center gap-2">
+                                <i class="fa-brands fa-youtube text-rose-400"></i>
+                                <span>2. AI &amp; Nhân lực Tương lai</span>
+                            </button>
+                            <button type="button" data-video-source="guide-canvas" class="video-source-btn px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i>
+                                <span>3. Video Hướng dẫn Web</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Khung Màn Hình Video 16:9 -->
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-inner">
+                        <!-- Mode A: Video YouTube 1 -->
+                        <div id="player-stage-yt-2026" class="video-stage w-full h-full">
+                            <iframe
+                                id="iframe-yt-2026"
+                                class="w-full h-full"
+                                src="https://www.youtube.com/embed/M_AieOPaQuw?rel=0"
+                                title="10 công nghệ định hình thế giới năm 2026 | VTV24"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+
+                        <!-- Mode B: Video YouTube 2 -->
+                        <div id="player-stage-yt-ai-work" class="video-stage hidden w-full h-full">
+                            <iframe
+                                id="iframe-yt-ai-work"
+                                class="w-full h-full"
+                                src="https://www.youtube.com/embed/u_jmq112KqA?rel=0"
+                                title="Nhìn từ Nhật Bản, khi A.I ngày càng phát triển, con người sẽ làm việc gì? | VTV24"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+
+                        <!-- Mode C: Video Đồ Họa Chuyển Động Tự Tạo (HTML5 Canvas 1280x720) -->
+                        <div id="player-stage-guide-canvas" class="video-stage hidden w-full h-full flex flex-col bg-slate-950">
+                            <div class="relative flex-1 min-h-0 flex items-center justify-center bg-slate-950">
+                                <canvas id="webGuideCanvas" width="1280" height="720" class="w-full h-full object-contain"></canvas>
+                            </div>
+                            <!-- Thanh điều khiển Video Canvas -->
+                            <div class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 flex flex-col gap-2.5">
+                                <!-- Thanh tua tiến trình (Scrubber) -->
+                                <div class="flex items-center gap-3">
+                                    <span id="guide-time-current" class="text-[11px] font-mono text-cyan-300 w-10 text-right">00:00</span>
+                                    <input id="guide-scrubber" type="range" min="0" max="1000" value="0" aria-label="Thanh tua video hướng dẫn" class="flex-1 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-cyan-400">
+                                    <span id="guide-time-total" class="text-[11px] font-mono text-slate-400 w-10">00:25</span>
+                                </div>
+                                <!-- Nút Phát/Tạm dừng, Phân cảnh & Tốc độ -->
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <button id="guide-play-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 transition-colors">
+                                            <i id="guide-play-icon" class="fa-solid fa-play"></i>
+                                            <span id="guide-play-label">Phát</span>
+                                        </button>
+                                        <button id="guide-restart-btn" type="button" title="Phát lại từ đầu" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-xs transition-colors">
+                                            <i class="fa-solid fa-rotate-left"></i>
+                                        </button>
+                                        <button id="guide-speed-btn" type="button" title="Đổi tốc độ phát" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-mono text-xs font-bold border border-slate-700 transition-colors">
+                                            1.0x
+                                        </button>
+                                    </div>
+                                    <!-- Các phân cảnh nhanh (Chapters) -->
+                                    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                        <button type="button" data-guide-scene="0" class="guide-chapter-btn px-2.5 py-1 rounded-md bg-brand-700 text-white font-semibold">1. Tổng quan</button>
+                                        <button type="button" data-guide-scene="1" class="guide-chapter-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300">2. Thanh 6 Thẻ</button>
+                                        <button type="button" data-guide-scene="2" class="guide-chapter-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300">3. Phím tắt &amp; Drawer</button>
+                                        <button type="button" data-guide-scene="3" class="guide-chapter-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300">4. Biểu đồ &amp; Chế độ xem</button>
+                                        <button type="button" data-guide-scene="4" class="guide-chapter-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300">5. Sẵn sàng khám phá</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh mô tả & liên kết mở trực tiếp dưới Video -->
+                    <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-800/70 rounded-2xl p-4 border border-slate-700/80">
+                        <p id="video-active-desc" class="text-sm text-slate-300 leading-relaxed">
+                            Tổng hợp 10 xu hướng công nghệ đột phá định hình thế giới năm 2026: Trí tuệ nhân tạo tác nhân (Agentic AI), Robot hình người, điện toán biên và tự động hóa công nghiệp thế hệ mới.
+                        </p>
+                        <a id="video-external-link" href="http://www.youtube.com/watch?v=M_AieOPaQuw" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-colors">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                            <span>Mở trên YouTube</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- KHỐI 2: HỆ THỐNG ĐƯỜNG DẪN THAM KHẢO & NGUỒN TRI THỨC UY TÍN -->
+                <div class="stagger-item mb-12">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 block mb-1">Kho Tài Nguyên &amp; Dữ Liệu Gốc</span>
+                            <h3 class="text-2xl md:text-3xl font-bold text-slate-900">Hệ Thống Đường Dẫn Tham Khảo Chuyên Ngành</h3>
+                        </div>
+                        <p class="text-sm text-slate-500 max-w-md">Tất cả liên kết đều mở trong thẻ trình duyệt mới để bạn thuận tiện đối chiếu số liệu trong khi đọc báo cáo.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Nhóm 1: Chiến lược Quốc gia & Chính phủ số -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                            <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-100">
+                                <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-700 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-landmark"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">1. Chiến lược Quốc gia &amp; Chuyển đổi số</h4>
+                                    <p class="text-xs text-slate-500">Cổng thông tin chính thống Việt Nam</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-3">
+                                <li>
+                                    <a href="https://dx.gov.vn" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-blue-50/70 border border-transparent hover:border-blue-100 transition-all">
+                                        <div>
+                                            <div class="font-semibold text-sm text-slate-800 group-hover:text-brand-700">Cổng Chuyển đổi số Quốc gia (dx.gov.vn)</div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Chương trình Chuyển đổi số quốc gia, hạ tầng số và kinh tế số Việt Nam.</div>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-brand-600 mt-1"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://dichvucong.gov.vn" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-blue-50/70 border border-transparent hover:border-blue-100 transition-all">
+                                        <div>
+                                            <div class="font-semibold text-sm text-slate-800 group-hover:text-brand-700">Cổng Dịch vụ công Quốc gia (dichvucong.gov.vn)</div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Hệ thống kết nối, tích hợp dữ liệu dịch vụ công trực tuyến toàn quốc.</div>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-brand-600 mt-1"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.most.gov.vn" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-blue-50/70 border border-transparent hover:border-blue-100 transition-all">
+                                        <div>
+                                            <div class="font-semibold text-sm text-slate-800 group-hover:text-brand-700">Bộ Khoa học và Công nghệ (most.gov.vn)</div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Chiến lược quốc gia về nghiên cứu, phát triển và ứng dụng Trí tuệ nhân tạo.</div>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-brand-600 mt-1"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Nhóm 2: Nghiên cứu Trí tuệ Nhân tạo & Xu hướng CNTT -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                            <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-100">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-brain"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">2. Nghiên cứu AI &amp; Xu hướng CNTT</h4>
+                                    <p class="text-xs text-slate-500">Báo cáo phân tích công nghệ toàn cầu</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-3">
+                                <li>
+                                    <a href="https://aiindex.stanford.edu" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-indigo-50/70 border border-transparent hover:border-indigo-100 transition-all">
+                                        <div>
+                                            <div class="font-semibold text-sm text-slate-800 group-hover:text-indigo-700">Stanford HAI — AI Index Report</div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Dữ liệu đo lường toàn diện về năng lực AI, đầu tư R&amp;D và tác động kinh tế.</div>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-indigo-600 mt-1"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.gartner.com/en/information-technology/insights/top-technology-trends" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-indigo-50/70 border border-transparent hover:border-indigo-100 transition-all">
+                                        <div>
+                                            <div class="font-semibold text-sm text-slate-800 group-hover:text-indigo-700">Gartner Top Strategic Technology Trends</div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Dự báo xu hướng Agentic AI, điện toán không gian và bảo mật Zero-Trust.</div>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-indigo-600 mt-1"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.technologyreview.com" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-indigo-50/70 border border-transparent hover:border-indigo-100 transition-all">
+                                        <div>
+                                            <div class="font-semibold text-sm text-slate-800 group-hover:text-indigo-700">MIT Technology Review</div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Tạp chí công nghệ của Viện Công nghệ Massachusetts (10 Breakthrough Technologies).</div>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-indigo-600 mt-1"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Nhóm 3: Kỹ thuật Tự động hóa, Robot & Sản xuất Thông minh -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                            <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-100">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">3. Tự động hóa, Robot &amp; Smart Factory</h4>
+                                    <p class="text-xs text-slate-500">Tổ chức kỹ thuật &amp; dữ liệu công nghiệp</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-3">
+                                <li>
+                                    <a href="https://ifr.org" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-100 transition-all">
+                                        <div>
+                                            <div class="font-semibold text-sm text-slate-800 group-hover:text-emerald-700">International Federation of Robotics (IFR)</div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Báo cáo World Robotics về mật độ robot công nghiệp và Cobots toàn cầu.</div>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-emerald-600 mt-1"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.weforum.org/reports/the-future-of-jobs-report-2025/" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-100 transition-all">
+                                        <div>
+                                            <div class="font-semibold text-sm text-slate-800 group-hover:text-emerald-700">World Economic Forum — Future of Jobs</div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Phân tích dịch chuyển kỹ năng nhân lực trước làn sóng tự động hóa và AI.</div>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-emerald-600 mt-1"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.ieee-ras.org" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-100 transition-all">
+                                        <div>
+                                            <div class="font-semibold text-sm text-slate-800 group-hover:text-emerald-700">IEEE Robotics &amp; Automation Society</div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Cộng đồng nghiên cứu chuẩn mực kỹ thuật điều khiển, IIoT và hệ thống tự chủ.</div>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-emerald-600 mt-1"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Nhóm 4: Danh sách Video Chuyên đề & Học liệu Trực quan -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                            <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-100">
+                                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg">
+                                    <i class="fa-brands fa-youtube"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">4. Kho Video Chuyên Đề Liên Quan</h4>
+                                    <p class="text-xs text-slate-500">Mở trực tiếp hoặc phát ngay trên trình phát phía trên</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-3">
+                                <li>
+                                    <a href="http://www.youtube.com/watch?v=M_AieOPaQuw" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-rose-50/70 border border-transparent hover:border-rose-100 transition-all">
+                                        <div>
+                                            <div class="font-semibold text-sm text-slate-800 group-hover:text-rose-700">10 công nghệ định hình thế giới năm 2026 | VTV24</div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Toàn cảnh AI, Robot và các đột phá khoa học công nghệ năm 2026.</div>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-rose-600 mt-1"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://www.youtube.com/watch?v=u_jmq112KqA" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-rose-50/70 border border-transparent hover:border-rose-100 transition-all">
+                                        <div>
+                                            <div class="font-semibold text-sm text-slate-800 group-hover:text-rose-700">Nhìn từ Nhật Bản: Khi A.I phát triển, con người sẽ làm việc gì? | VTV24</div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Bài học thực tiễn về ứng dụng AI &amp; tự động hóa thay thế lao động lặp lại.</div>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-rose-600 mt-1"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://www.youtube.com/watch?v=vQEcRi06qYw" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-rose-50/70 border border-transparent hover:border-rose-100 transition-all">
+                                        <div>
+                                            <div class="font-semibold text-sm text-slate-800 group-hover:text-rose-700">Hướng nghiệp Công nghệ Thông tin, IoT và Robotics | VTV7</div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Định hướng đào tạo kỹ sư tự động hóa, IoT và phát triển phần mềm tương lai.</div>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-rose-600 mt-1"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh điều hướng chuyển tiếp cuối thẻ -->
+                <div class="stagger-item tab-footer-nav mt-14 pt-8 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <button type="button" data-tab-target="he-thong-hoa" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition-all hover:-translate-x-1">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Thẻ trước: 05. Hệ thống hóa Lịch sử</span>
+                    </button>
+                    <button type="button" data-tab-target="doi-moi" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm shadow-md transition-all hover:translate-x-1">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Quay lại Thẻ 01: Đổi mới Đất nước</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-microchip text-brand-500 text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight text-white">TechVision<span class="text-brand-500">2026</span></span>
+                </div>
+                <div class="text-sm text-center md:text-left">
+                    &copy; 2026 Báo cáo Công nghệ &amp; Kỹ thuật số. Đã đăng ký bản quyền. <br class="md:hidden">Thiết kế để minh họa thông tin chiến lược.
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+                    <a href="https://dx.gov.vn" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors">dx.gov.vn</a>
+                    <span class="text-slate-700">&bull;</span>
+                    <a href="https://aiindex.stanford.edu" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors">Stanford AI Index</a>
+                    <span class="text-slate-700">&bull;</span>
+                    <a href="https://ifr.org" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors">IFR Robotics</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Kiến trúc Controller Đơn Nhất TechVisionApp -->
+    <script>
+        const TechVisionApp = (() => {
+            const VALID_TABS = ['doi-moi', 'xu-huong', 'dinh-huong', 'du-lieu', 'he-thong-hoa', 'video-tai-nguyen'];
+            const CHART_TAB_MAP = {
+                'du-lieu': ['aiNativeChart', 'adoptionChart', 'workforceChart', 'ictRevenueChart', 'globalSpendingChart'],
+                'he-thong-hoa': ['historyITChart', 'historyAutoChart']
+            };
+
+            const VIDEO_CATALOG = {
+                'yt-2026': {
+                    title: '10 công nghệ định hình thế giới năm 2026 | VTV24',
+                    desc: 'Tổng hợp 10 xu hướng công nghệ đột phá định hình thế giới năm 2026: Trí tuệ nhân tạo tác nhân (Agentic AI), Robot hình người, điện toán biên và tự động hóa công nghiệp thế hệ mới.',
+                    url: 'http://www.youtube.com/watch?v=M_AieOPaQuw'
+                },
+                'yt-ai-work': {
+                    title: 'Nhìn từ Nhật Bản, khi A.I ngày càng phát triển, con người sẽ làm việc gì? | VTV24',
+                    desc: 'Góc nhìn thực tiễn từ Nhật Bản về sự phối hợp giữa con người, AI và robot tự động hóa trong sản xuất và dịch vụ, làm rõ nhu cầu kỹ năng nhân lực trong kỷ nguyên mới.',
+                    url: 'http://www.youtube.com/watch?v=u_jmq112KqA'
+                },
+                'guide-canvas': {
+                    title: 'Video Khái Quát: Hướng Dẫn Sử Dụng Trang Web TechVision2026 (Interactive Motion Guide)',
+                    desc: 'Video đồ họa chuyển động giới thiệu trực quan cách khám phá 6 chuyên mục, chuyển chế độ Xem tất cả, sử dụng phím tắt (1–6, mũi tên trái/phải), Mục lục nhanh và tương tác biểu đồ.',
+                    url: 'http://www.youtube.com/watch?v=vQEcRi06qYw'
+                }
+            };
+
+            const state = {
+                activeTab: 'doi-moi',
+                isAllViewMode: false,
+                isTransitioning: false,
+                charts: {},
+                scrollTicking: false,
+                activeVideoSource: 'yt-2026'
+            };
+
+            const dom = {};
+
+            /* Bộ điều khiển Video Đồ Họa Chuyển Động Tự Tạo (HTML5 Canvas 1280x720) */
+            const WebGuidePlayer = (() => {
+                const TOTAL_DURATION = 25; // 25 giây, 5 phân cảnh x 5 giây
+                const SCENES = [
+                    {
+                        badge: 'PHÂN CẢNH 01 / 05 • TỔNG QUAN',
+                        title: 'Chào mừng đến với TechVision2026',
+                        subtitle: 'Báo cáo Chiến lược CNTT & Tự động hóa Việt Nam giai đoạn 2026 – 2036',
+                        accent: '#38bdf8'
+                    },
+                    {
+                        badge: 'PHÂN CẢNH 02 / 05 • THANH 6 CHUYÊN MỤC',
+                        title: 'Chuyển Mượt Giữa 6 Thẻ Nội Dung',
+                        subtitle: 'Nhấn trực tiếp vào thanh thẻ dính phía trên để xem từng chuyên đề độc lập',
+                        accent: '#60a5fa'
+                    },
+                    {
+                        badge: 'PHÂN CẢNH 03 / 05 • ĐIỀU HƯỚNG NHANH',
+                        title: 'Phím Tắt 1–6, Mũi Tên & Mục Lục Nhanh',
+                        subtitle: 'Bấm phím 1–6 hoặc mở ngăn kéo "Mục lục nhanh" ở góc dưới bên phải màn hình',
+                        accent: '#818cf8'
+                    },
+                    {
+                        badge: 'PHÂN CẢNH 04 / 05 • DỮ LIỆU & CHẾ ĐỘ XEM',
+                        title: '7 Biểu Đồ Tương Tác & Chế Độ Xem Tất Cả',
+                        subtitle: 'Chạm vào biểu đồ để xem chi tiết số liệu hoặc bật "Xem tất cả" để đọc toàn trang',
+                        accent: '#34d399'
+                    },
+                    {
+                        badge: 'PHÂN CẢNH 05 / 05 • KHO VIDEO & LIÊN KẾT',
+                        title: 'Đối Chiếu Nguồn Tri Thức & Video Chuyên Đề',
+                        subtitle: 'Chuyển đổi giữa video YouTube VTV24 và hệ thống liên kết uy tín tại Thẻ 06',
+                        accent: '#f472b6'
+                    }
+                ];
+
+                let canvas = null;
+                let ctx = null;
+                let isPlaying = false;
+                let elapsed = 0;
+                let speed = 1;
+                let lastTimestamp = null;
+                let rafId = null;
+
+                function formatTime(sec) {
+                    const s = Math.max(0, Math.floor(sec));
+                    const mins = String(Math.floor(s / 60)).padStart(2, '0');
+                    const secs = String(s % 60).padStart(2, '0');
+                    return `${mins}:${secs}`;
+                }
+
+                function updateControlsUI() {
+                    if (!dom.guidePlayIcon) return;
+                    dom.guidePlayIcon.className = isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+                    dom.guidePlayLabel.textContent = isPlaying ? 'Tạm dừng' : 'Phát';
+                    dom.guideTimeCurrent.textContent = formatTime(elapsed);
+                    dom.guideTimeTotal.textContent = formatTime(TOTAL_DURATION);
+                    dom.guideScrubber.value = Math.round((elapsed / TOTAL_DURATION) * 1000);
+
+                    const currentSceneIdx = Math.min(SCENES.length - 1, Math.floor(elapsed / 5));
+                    dom.guideChapterBtns.forEach((btn, idx) => {
+                        if (idx === currentSceneIdx) {
+                            btn.className = 'guide-chapter-btn px-2.5 py-1 rounded-md bg-brand-600 text-white font-semibold transition-colors';
+                        } else {
+                            btn.className = 'guide-chapter-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors';
+                        }
+                    });
+                }
+
+                function drawRoundRect(x, y, w, h, r) {
+                    ctx.beginPath();
+                    ctx.moveTo(x + r, y);
+                    ctx.arcTo(x + w, y, x + w, y + h, r);
+                    ctx.arcTo(x + w, y + h, x, y + h, r);
+                    ctx.arcTo(x, y + h, x, y, r);
+                    ctx.arcTo(x, y, x + w, y, r);
+                    ctx.closePath();
+                }
+
+                function renderFrame() {
+                    if (!ctx || !canvas) return;
+                    const W = canvas.width;
+                    const H = canvas.height;
+                    const sceneIdx = Math.min(SCENES.length - 1, Math.floor(elapsed / 5));
+                    const localT = (elapsed % 5) / 5;
+                    const scene = SCENES[sceneIdx];
+
+                    // Nền gradient tối sâu
+                    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+                    bgGrad.addColorStop(0, '#020617');
+                    bgGrad.addColorStop(0.5, '#0f172a');
+                    bgGrad.addColorStop(1, '#172554');
+                    ctx.fillStyle = bgGrad;
+                    ctx.fillRect(0, 0, W, H);
+
+                    // Lưới công nghệ chuyển động nhẹ
+                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+                    ctx.lineWidth = 1;
+                    const gridOffset = (elapsed * 24) % 48;
+                    for (let gx = gridOffset; gx < W; gx += 48) {
+                        ctx.beginPath();
+                        ctx.moveTo(gx, 0);
+                        ctx.lineTo(gx, H);
+                        ctx.stroke();
+                    }
+                    for (let gy = gridOffset; gy < H; gy += 48) {
+                        ctx.beginPath();
+                        ctx.moveTo(0, gy);
+                        ctx.lineTo(W, gy);
+                        ctx.stroke();
+                    }
+
+                    // Vòng sáng điểm nhấn
+                    const radial = ctx.createRadialGradient(W * 0.5, H * 0.45, 40, W * 0.5, H * 0.45, 460);
+                    radial.addColorStop(0, 'rgba(37, 99, 235, 0.25)');
+                    radial.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                    ctx.fillStyle = radial;
+                    ctx.fillRect(0, 0, W, H);
+
+                    // Thanh Top Bar giả lập trên Canvas
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+                    ctx.fillRect(0, 0, W, 56);
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.font = 'bold 20px Inter, sans-serif';
+                    ctx.fillText('TechVision2026', 44, 35);
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '500 14px Inter, sans-serif';
+                    ctx.fillText('HƯỚNG DẪN SỬ DỤNG TRỰC QUAN', 220, 34);
+
+                    // Nhãn phân cảnh
+                    const enterEase = Math.min(1, localT * 4);
+                    const slideOffset = (1 - enterEase) * 24;
+
+                    drawRoundRect(90, 96 + slideOffset, 390, 36, 18);
+                    ctx.fillStyle = 'rgba(30, 58, 138, 0.75)';
+                    ctx.fill();
+                    ctx.strokeStyle = scene.accent;
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+
+                    ctx.fillStyle = scene.accent;
+                    ctx.font = 'bold 14px Inter, sans-serif';
+                    ctx.fillText(scene.badge, 112, 119 + slideOffset);
+
+                    // Tiêu đề chính phân cảnh
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '800 42px Inter, sans-serif';
+                    ctx.fillText(scene.title, 90, 188 + slideOffset);
+
+                    // Phụ đề giải thích
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.font = '400 21px Inter, sans-serif';
+                    ctx.fillText(scene.subtitle, 90, 228 + slideOffset);
+
+                    // Khung mô phỏng giao diện trực quan theo từng phân cảnh
+                    drawRoundRect(90, 270, 1100, 360, 24);
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    if (sceneIdx === 0) {
+                        // Mô phỏng 3 thẻ chỉ số tiêu điểm
+                        const stats = [
+                            { num: '165.0 Tỷ$', label: 'Doanh thu ngành CNTT 2026', color: '#38bdf8' },
+                            { num: '62%', label: 'Ứng dụng AI/IoT Tự động hóa', color: '#60a5fa' },
+                            { num: '6 Chuyên Mục', label: 'Phân tích & Dữ liệu 2000–2036', color: '#34d399' }
+                        ];
+                        stats.forEach((st, i) => {
+                            const bx = 140 + i * 345;
+                            drawRoundRect(bx, 330, 310, 230, 18);
+                            ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+                            ctx.fill();
+                            ctx.strokeStyle = st.color;
+                            ctx.lineWidth = 1.5;
+                            ctx.stroke();
+
+                            ctx.fillStyle = st.color;
+                            ctx.font = '800 38px Inter, sans-serif';
+                            ctx.fillText(st.num, bx + 28, 425);
+
+                            ctx.fillStyle = '#e2e8f0';
+                            ctx.font = '500 17px Inter, sans-serif';
+                            ctx.fillText(st.label, bx + 28, 470);
+                        });
+                    } else if (sceneIdx === 1) {
+                        // Mô phỏng thanh 6 Tab & Sliding Pill
+                        const tabs = ['01. Đổi mới', '02. CNTT', '03. Tự động hóa', '04. Dữ liệu', '05. Lịch sử', '06. Video'];
+                        const activeIdx = Math.floor((elapsed * 1.4) % tabs.length);
+                        tabs.forEach((t, i) => {
+                            const tx = 125 + i * 173;
+                            const isAct = i === activeIdx;
+                            drawRoundRect(tx, 340, 160, 54, 14);
+                            ctx.fillStyle = isAct ? '#2563eb' : 'rgba(30, 41, 59, 0.95)';
+                            ctx.fill();
+
+                            ctx.fillStyle = isAct ? '#ffffff' : '#94a3b8';
+                            ctx.font = isAct ? 'bold 15px Inter, sans-serif' : '500 15px Inter, sans-serif';
+                            ctx.fillText(t, tx + 18, 372);
+                        });
+
+                        // Vẽ con trỏ chuột di chuyển
+                        const cursorX = 195 + activeIdx * 173;
+                        ctx.fillStyle = '#38bdf8';
+                        ctx.beginPath();
+                        ctx.arc(cursorX, 412, 10, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = '#e2e8f0';
+                        ctx.font = '500 20px Inter, sans-serif';
+                        ctx.fillText('Mỗi thẻ là một chuyên mục độc lập với hình ảnh minh họa & nút chuyển tiếp ở cuối trang.', 140, 505);
+                    } else if (sceneIdx === 2) {
+                        // Mô phỏng bàn phím 1-6 & Ngăn kéo Mục lục nhanh
+                        const keys = ['1', '2', '3', '4', '5', '6', '←', '→'];
+                        keys.forEach((k, i) => {
+                            const kx = 140 + i * 125;
+                            const pulse = Math.floor(elapsed * 2) % keys.length === i;
+                            drawRoundRect(kx, 345, 96, 96, 18);
+                            ctx.fillStyle = pulse ? '#4f46e5' : '#1e293b';
+                            ctx.fill();
+                            ctx.strokeStyle = pulse ? '#a5b4fc' : '#475569';
+                            ctx.lineWidth = 2;
+                            ctx.stroke();
+
+                            ctx.fillStyle = '#ffffff';
+                            ctx.font = '800 32px Inter, sans-serif';
+                            ctx.fillText(k, kx + 36, 405);
+                        });
+
+                        ctx.fillStyle = '#cbd5e1';
+                        ctx.font = '500 20px Inter, sans-serif';
+                        ctx.fillText('Nhấn phím số 1–6 trên bàn phím hoặc mở nút "Mục lục nhanh" ở góc phải dưới màn hình.', 140, 520);
+                    } else if (sceneIdx === 3) {
+                        // Mô phỏng 7 Biểu đồ tương tác động
+                        const bars = [120, 175, 220, 265, 295, 240];
+                        bars.forEach((bh, i) => {
+                            const animatedH = bh * (0.65 + 0.35 * Math.sin(elapsed * 2 + i));
+                            const bx = 180 + i * 155;
+                            drawRoundRect(bx, 575 - animatedH, 92, animatedH, 12);
+                            ctx.fillStyle = i % 2 === 0 ? '#10b981' : '#3b82f6';
+                            ctx.fill();
+                        });
+                        ctx.fillStyle = '#e2e8f0';
+                        ctx.font = '600 19px Inter, sans-serif';
+                        ctx.fillText('Bấm nút "Chế độ: Từng thẻ / Xem tất cả" trên thanh thẻ để hiển thị đồng thời toàn bộ 6 phần.', 140, 325);
+                    } else {
+                        // Mô phỏng Thẻ 06 Video & Liên kết
+                        drawRoundRect(150, 325, 460, 250, 18);
+                        ctx.fillStyle = '#1e293b';
+                        ctx.fill();
+                        ctx.fillStyle = '#f43f5e';
+                        ctx.beginPath();
+                        ctx.arc(380, 450, 38, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.moveTo(370, 434);
+                        ctx.lineTo(398, 450);
+                        ctx.lineTo(370, 466);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 24px Inter, sans-serif';
+                        ctx.fillText('Trình phát Video & Kho Liên kết', 650, 395);
+                        ctx.fillStyle = '#cbd5e1';
+                        ctx.font = '400 18px Inter, sans-serif';
+                        ctx.fillText('• Video phân tích CNTT & Tự động hóa 2026', 650, 442);
+                        ctx.fillText('• Video hướng dẫn sử dụng web trực quan', 650, 480);
+                        ctx.fillText('• Liên kết dx.gov.vn, Stanford AI, IFR, WEF', 650, 518);
+                    }
+
+                    // Thanh tiến trình dưới đáy Canvas
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+                    ctx.fillRect(0, H - 6, W, 6);
+                    ctx.fillStyle = scene.accent;
+                    ctx.fillRect(0, H - 6, W * (elapsed / TOTAL_DURATION), 6);
+                }
+
+                function tick(timestamp) {
+                    if (!isPlaying) return;
+                    if (lastTimestamp !== null) {
+                        const dt = ((timestamp - lastTimestamp) / 1000) * speed;
+                        elapsed += dt;
+                        if (elapsed >= TOTAL_DURATION) {
+                            elapsed = 0; // Tự động lặp vòng mượt mà
+                        }
+                    }
+                    lastTimestamp = timestamp;
+                    renderFrame();
+                    updateControlsUI();
+                    rafId = requestAnimationFrame(tick);
+                }
+
+                function play() {
+                    if (isPlaying) return;
+                    isPlaying = true;
+                    lastTimestamp = null;
+                    updateControlsUI();
+                    rafId = requestAnimationFrame(tick);
+                }
+
+                function pause() {
+                    isPlaying = false;
+                    lastTimestamp = null;
+                    if (rafId) cancelAnimationFrame(rafId);
+                    updateControlsUI();
+                    renderFrame();
+                }
+
+                function togglePlay() {
+                    if (isPlaying) pause();
+                    else play();
+                }
+
+                function seekToSeconds(sec) {
+                    elapsed = Math.max(0, Math.min(TOTAL_DURATION - 0.05, sec));
+                    renderFrame();
+                    updateControlsUI();
+                }
+
+                function cycleSpeed() {
+                    speed = speed === 1 ? 1.5 : 1;
+                    if (dom.guideSpeedBtn) {
+                        dom.guideSpeedBtn.textContent = `${speed.toFixed(1)}x`;
+                    }
+                }
+
+                function init() {
+                    canvas = document.getElementById('webGuideCanvas');
+                    if (!canvas) return;
+                    ctx = canvas.getContext('2d');
+                    renderFrame();
+                    updateControlsUI();
+                }
+
+                return { init, play, pause, togglePlay, seekToSeconds, cycleSpeed, renderFrame };
+            })();
+
+            function cacheDOM() {
+                dom.navbar = document.getElementById('main-navbar');
+                dom.navbarInner = document.getElementById('navbar-inner');
+                dom.readingProgress = document.getElementById('reading-progress');
+                dom.backToTop = document.getElementById('back-to-top');
+                dom.tabBarAnchor = document.getElementById('tab-bar-anchor');
+                dom.tabScrollContainer = document.getElementById('tab-scroll-container');
+                dom.tabList = document.getElementById('tab-list');
+                dom.slidingPill = document.getElementById('tab-sliding-pill');
+                dom.tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+                dom.tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+                dom.navTriggers = Array.from(document.querySelectorAll('.nav-tab-trigger'));
+                dom.drawerTriggers = Array.from(document.querySelectorAll('.drawer-tab-trigger'));
+                dom.tabFooterNavs = Array.from(document.querySelectorAll('.tab-footer-nav'));
+
+                dom.viewModeToggle = document.getElementById('view-mode-toggle');
+                dom.viewModeIcon = document.getElementById('view-mode-icon');
+                dom.viewModeText = document.getElementById('view-mode-text');
+                dom.drawerToggleViewBtn = document.getElementById('drawer-toggle-view-btn');
+                dom.drawerViewLabel = document.getElementById('drawer-view-label');
+
+                dom.openTocBtn = document.getElementById('open-toc-btn');
+                dom.floatingMenuBtn = document.getElementById('floating-menu-btn');
+                dom.closeTocBtn = document.getElementById('close-toc-btn');
+                dom.tocDrawer = document.getElementById('toc-drawer');
+                dom.tocBackdrop = document.getElementById('toc-backdrop');
+
+                // Video Player DOM
+                dom.videoSourceBtns = Array.from(document.querySelectorAll('.video-source-btn'));
+                dom.videoStages = Array.from(document.querySelectorAll('.video-stage'));
+                dom.videoActiveTitle = document.getElementById('video-active-title');
+                dom.videoActiveDesc = document.getElementById('video-active-desc');
+                dom.videoExternalLink = document.getElementById('video-external-link');
+
+                // Canvas Guide Player DOM
+                dom.guidePlayBtn = document.getElementById('guide-play-btn');
+                dom.guidePlayIcon = document.getElementById('guide-play-icon');
+                dom.guidePlayLabel = document.getElementById('guide-play-label');
+                dom.guideRestartBtn = document.getElementById('guide-restart-btn');
+                dom.guideSpeedBtn = document.getElementById('guide-speed-btn');
+                dom.guideScrubber = document.getElementById('guide-scrubber');
+                dom.guideTimeCurrent = document.getElementById('guide-time-current');
+                dom.guideTimeTotal = document.getElementById('guide-time-total');
+                dom.guideChapterBtns = Array.from(document.querySelectorAll('.guide-chapter-btn'));
+            }
+
+            /* Chuyển đổi nguồn Video trong Thẻ 06 */
+            function switchVideoSource(sourceId) {
+                const info = VIDEO_CATALOG[sourceId];
+                if (!info) return;
+                state.activeVideoSource = sourceId;
+
+                dom.videoSourceBtns.forEach((btn) => {
+                    const isAct = btn.dataset.videoSource === sourceId;
+                    if (isAct) {
+                        btn.className = 'video-source-btn active px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 shadow-md';
+                    } else {
+                        btn.className = 'video-source-btn px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold transition-all flex items-center gap-2';
+                    }
+                });
+
+                dom.videoStages.forEach((stage) => {
+                    stage.classList.toggle('hidden', stage.id !== `player-stage-${sourceId}`);
+                });
+
+                if (dom.videoActiveTitle) dom.videoActiveTitle.textContent = info.title;
+                if (dom.videoActiveDesc) dom.videoActiveDesc.textContent = info.desc;
+                if (dom.videoExternalLink) dom.videoExternalLink.href = info.url;
+
+                if (sourceId === 'guide-canvas') {
+                    WebGuidePlayer.renderFrame();
+                    WebGuidePlayer.play();
+                } else {
+                    WebGuidePlayer.pause();
+                }
+            }
+
+            /* Xử lý dự phòng hình ảnh sắc nét (Zero CLS, không dùng base64) */
+            function handleImageFallback(imgEl, label, bgHex = '0f172a', textHex = '60a5fa') {
+                if (!imgEl || imgEl.dataset.fallbackApplied === 'true') return;
+                imgEl.dataset.fallbackApplied = 'true';
+                imgEl.src = `https://placehold.co/1200x750/${bgHex}/${textHex}?text=${encodeURIComponent(label)}`;
+            }
+
+            /* Cập nhật vị trí & độ rộng thanh trượt chỉ báo động (Sliding Pill) */
+            function updateSlidingPill(animate = true) {
+                if (!dom.slidingPill) return;
+                if (state.isAllViewMode) {
+                    dom.slidingPill.style.opacity = '0';
+                    return;
+                }
+
+                const activeBtn = document.getElementById(`tab-btn-${state.activeTab}`);
+                if (!activeBtn) return;
+
+                if (!animate) {
+                    dom.slidingPill.style.transition = 'none';
+                }
+
+                dom.slidingPill.style.opacity = '1';
+                dom.slidingPill.style.width = `${activeBtn.offsetWidth}px`;
+                dom.slidingPill.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+
+                if (!animate) {
+                    void dom.slidingPill.offsetWidth;
+                    dom.slidingPill.style.transition = '';
+                }
+
+                // Tự động căn giữa nút Tab đang chọn trên thanh cuộn ngang mobile
+                if (dom.tabScrollContainer && dom.tabScrollContainer.scrollWidth > dom.tabScrollContainer.clientWidth) {
+                    const targetScrollLeft = activeBtn.offsetLeft - (dom.tabScrollContainer.clientWidth / 2) + (activeBtn.offsetWidth / 2);
+                    dom.tabScrollContainer.scrollTo({
+                        left: Math.max(0, targetScrollLeft),
+                        behavior: animate ? 'smooth' : 'auto'
+                    });
+                }
+            }
+
+            /* Khởi tạo Chart.js theo cơ chế Lazy-Init */
+            function ensureChartsForTab(tabId) {
+                const chartIds = CHART_TAB_MAP[tabId] || [];
+                chartIds.forEach((id) => {
+                    if (state.charts[id]) {
+                        state.charts[id].resize();
+                        return;
+                    }
+                    const canvas = document.getElementById(id);
+                    if (!canvas || typeof Chart === 'undefined') return;
+                    const instance = createChartById(id, canvas.getContext('2d'));
+                    if (instance) {
+                        state.charts[id] = instance;
+                    }
+                });
+            }
+
+            function ensureAllCharts() {
+                Object.keys(CHART_TAB_MAP).forEach((tabId) => ensureChartsForTab(tabId));
+            }
+
+            function createChartById(id, ctx) {
+                Chart.defaults.font.family = "'Inter', sans-serif";
+                Chart.defaults.color = '#64748b';
+
+                switch (id) {
+                    case 'aiNativeChart': {
+                        const gradientAI = ctx.createLinearGradient(0, 0, 0, 350);
+                        gradientAI.addColorStop(0, 'rgba(59, 130, 246, 0.4)');
+                        gradientAI.addColorStop(1, 'rgba(59, 130, 246, 0.0)');
+                        return new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: ['2026', '2028', '2030', '2032', '2034', '2036'],
+                                datasets: [
+                                    {
+                                        label: 'Phần mềm AI-Native',
+                                        data: [45, 80, 150, 260, 410, 600],
+                                        fill: true,
+                                        backgroundColor: gradientAI,
+                                        borderColor: '#3b82f6',
+                                        borderWidth: 3,
+                                        pointBackgroundColor: '#ffffff',
+                                        pointBorderColor: '#3b82f6',
+                                        pointRadius: 5,
+                                        tension: 0.4
+                                    },
+                                    {
+                                        label: 'Phần mềm Truyền thống',
+                                        data: [350, 320, 280, 210, 150, 90],
+                                        fill: false,
+                                        borderColor: '#94a3b8',
+                                        borderDash: [5, 5],
+                                        borderWidth: 2,
+                                        pointBackgroundColor: '#ffffff',
+                                        pointBorderColor: '#94a3b8',
+                                        pointRadius: 4,
+                                        tension: 0.4
+                                    }
+                                ]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                animation: { duration: 750, easing: 'easeOutQuart' },
+                                plugins: {
+                                    legend: { position: 'bottom' },
+                                    tooltip: {
+                                        backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                                        padding: 12,
+                                        callbacks: {
+                                            label: (c) => `${c.dataset.label}: $${c.parsed.y} Tỷ`
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        grid: { color: '#f1f5f9' },
+                                        ticks: { callback: (v) => `$${v}B` }
+                                    },
+                                    x: { grid: { display: false } }
+                                }
+                            }
+                        });
+                    }
+
+                    case 'adoptionChart':
+                        return new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: ['2026', '2030', '2036'],
+                                datasets: [
+                                    {
+                                        label: 'Smart Factories',
+                                        data: [15, 45, 85],
+                                        backgroundColor: 'rgba(30, 58, 138, 0.9)',
+                                        borderRadius: 6
+                                    },
+                                    {
+                                        label: 'IIoT Systems',
+                                        data: [35, 65, 95],
+                                        backgroundColor: 'rgba(59, 130, 246, 0.85)',
+                                        borderRadius: 6
+                                    },
+                                    {
+                                        label: 'Cobots',
+                                        data: [10, 35, 75],
+                                        backgroundColor: 'rgba(148, 163, 184, 0.85)',
+                                        borderRadius: 6
+                                    }
+                                ]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                animation: { duration: 750, easing: 'easeOutQuart' },
+                                plugins: {
+                                    legend: { position: 'bottom' },
+                                    tooltip: {
+                                        backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                                        callbacks: {
+                                            label: (c) => `${c.dataset.label}: ${c.parsed.y}%`
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        max: 100,
+                                        grid: { color: '#f1f5f9' },
+                                        ticks: { callback: (v) => `${v}%` }
+                                    },
+                                    x: { grid: { display: false } }
+                                }
+                            }
+                        });
+
+                    case 'workforceChart':
+                        return new Chart(ctx, {
+                            type: 'doughnut',
+                            data: {
+                                labels: ['Kỹ năng Quản trị AI / Prompting', 'Thiết kế Hệ thống / Strategy', 'Công việc thủ công / Lặp lại'],
+                                datasets: [{
+                                    data: [55, 35, 10],
+                                    backgroundColor: [
+                                        'rgba(59, 130, 246, 0.92)',
+                                        'rgba(14, 165, 233, 0.85)',
+                                        'rgba(203, 213, 225, 0.8)'
+                                    ],
+                                    borderWidth: 0,
+                                    hoverOffset: 6
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                cutout: '68%',
+                                animation: { duration: 800, easing: 'easeOutQuart' },
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom',
+                                        labels: { padding: 14, boxWidth: 12, font: { size: 11 } }
+                                    },
+                                    tooltip: {
+                                        backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                                        callbacks: {
+                                            label: (c) => ` ${c.label}: ${c.parsed}%`
+                                        }
+                                    }
+                                }
+                            }
+                        });
+
+                    case 'ictRevenueChart':
+                        return new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: ['2023', '2024', '2025', '2026 (Dự báo)'],
+                                datasets: [{
+                                    label: 'Doanh thu Công nghiệp ICT (Tỷ USD)',
+                                    data: [138.5, 148.0, 156.5, 165.0],
+                                    backgroundColor: [
+                                        'rgba(59, 130, 246, 0.65)',
+                                        'rgba(59, 130, 246, 0.78)',
+                                        'rgba(37, 99, 235, 0.88)',
+                                        'rgba(29, 78, 216, 1)'
+                                    ],
+                                    borderRadius: 8,
+                                    barPercentage: 0.55
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                animation: { duration: 750, easing: 'easeOutQuart' },
+                                plugins: {
+                                    legend: { position: 'bottom' },
+                                    tooltip: {
+                                        backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                                        padding: 12,
+                                        callbacks: {
+                                            label: (c) => `Doanh thu: $${c.parsed.y} Tỷ USD`
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: false,
+                                        min: 100,
+                                        grid: { color: '#f1f5f9' },
+                                        ticks: { callback: (v) => `$${v}B` }
+                                    },
+                                    x: { grid: { display: false } }
+                                }
+                            }
+                        });
+
+                    case 'globalSpendingChart': {
+                        const gradGlobal = ctx.createLinearGradient(0, 0, 0, 320);
+                        gradGlobal.addColorStop(0, 'rgba(14, 165, 233, 0.4)');
+                        gradGlobal.addColorStop(1, 'rgba(14, 165, 233, 0.0)');
+                        return new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: ['2023', '2024', '2025', '2026 (Dự báo)'],
+                                datasets: [{
+                                    label: 'Chi tiêu CNTT & Tự động hóa Toàn cầu (Nghìn tỷ USD)',
+                                    data: [4.7, 5.1, 5.5, 6.0],
+                                    borderColor: '#0284c7',
+                                    backgroundColor: gradGlobal,
+                                    borderWidth: 3,
+                                    pointBackgroundColor: '#ffffff',
+                                    pointBorderColor: '#0284c7',
+                                    pointRadius: 5,
+                                    pointHoverRadius: 7,
+                                    fill: true,
+                                    tension: 0.35
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                animation: { duration: 750, easing: 'easeOutQuart' },
+                                plugins: {
+                                    legend: { position: 'bottom' },
+                                    tooltip: {
+                                        backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                                        padding: 12,
+                                        callbacks: {
+                                            label: (c) => `Chi tiêu: $${c.parsed.y} Nghìn tỷ USD`
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: false,
+                                        min: 4.0,
+                                        grid: { color: '#f1f5f9' },
+                                        ticks: { callback: (v) => `$${v}T` }
+                                    },
+                                    x: { grid: { display: false } }
+                                }
+                            }
+                        });
+                    }
+
+                    case 'historyITChart': {
+                        const gradientIT = ctx.createLinearGradient(0, 0, 0, 300);
+                        gradientIT.addColorStop(0, 'rgba(59, 130, 246, 0.5)');
+                        gradientIT.addColorStop(1, 'rgba(59, 130, 246, 0.0)');
+                        return new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: ['Năm 2000', 'Năm 2010', 'Năm 2019', 'Năm 2023', 'Năm 2026'],
+                                datasets: [{
+                                    label: 'Doanh thu (Tỷ USD)',
+                                    data: [0.3, 2.0, 112.5, 138.5, 165.0],
+                                    borderColor: '#2563eb',
+                                    backgroundColor: gradientIT,
+                                    borderWidth: 3,
+                                    pointBackgroundColor: '#ffffff',
+                                    pointBorderColor: '#1d4ed8',
+                                    pointRadius: 5,
+                                    pointHoverRadius: 7,
+                                    fill: true,
+                                    tension: 0.3
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                animation: { duration: 750, easing: 'easeOutQuart' },
+                                plugins: {
+                                    legend: { display: false },
+                                    tooltip: {
+                                        backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                                        callbacks: {
+                                            label: (c) => `${c.parsed.y} Tỷ USD`
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        grid: { color: '#e2e8f0' },
+                                        ticks: { callback: (v) => `${v}B` }
+                                    },
+                                    x: { grid: { display: false } }
+                                }
+                            }
+                        });
+                    }
+
+                    case 'historyAutoChart': {
+                        const gradientAuto = ctx.createLinearGradient(0, 0, 0, 300);
+                        gradientAuto.addColorStop(0, 'rgba(16, 185, 129, 0.5)');
+                        gradientAuto.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+                        return new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: ['Năm 2000', 'Năm 2010', 'Năm 2019', 'Năm 2023', 'Năm 2026'],
+                                datasets: [{
+                                    label: 'Quy mô thị trường (Triệu USD)',
+                                    data: [50, 350, 1250, 2800, 4500],
+                                    borderColor: '#059669',
+                                    backgroundColor: gradientAuto,
+                                    borderWidth: 3,
+                                    pointBackgroundColor: '#ffffff',
+                                    pointBorderColor: '#047857',
+                                    pointRadius: 5,
+                                    pointHoverRadius: 7,
+                                    fill: true,
+                                    tension: 0.3
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                animation: { duration: 750, easing: 'easeOutQuart' },
+                                plugins: {
+                                    legend: { display: false },
+                                    tooltip: {
+                                        backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                                        callbacks: {
+                                            label: (c) => `${c.parsed.y} Triệu USD`
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        grid: { color: '#e2e8f0' },
+                                        ticks: { callback: (v) => `${v}M` }
+                                    },
+                                    x: { grid: { display: false } }
+                                }
+                            }
+                        });
+                    }
+
+                    default:
+                        return null;
+                }
+            }
+
+            /* Cập nhật trạng thái Active trên Tab Bar, Navbar & Drawer */
+            function syncNavigationIndicators() {
+                dom.tabButtons.forEach((btn) => {
+                    const isMatch = btn.dataset.tab === state.activeTab && !state.isAllViewMode;
+                    btn.classList.toggle('active', isMatch);
+                    btn.setAttribute('aria-selected', btn.dataset.tab === state.activeTab ? 'true' : 'false');
+                });
+
+                dom.navTriggers.forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.tabTarget === state.activeTab && !state.isAllViewMode);
+                });
+
+                dom.drawerTriggers.forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.tabTarget === state.activeTab && !state.isAllViewMode);
+                });
+
+                updateSlidingPill(true);
+            }
+
+            function cleanPanelAnimClasses(panel) {
+                panel.classList.remove(
+                    'anim-enter-right',
+                    'anim-enter-left',
+                    'anim-enter-all',
+                    'anim-exit-left',
+                    'anim-exit-right'
+                );
+            }
+
+            /* Chuyển thẻ với hiệu ứng trượt có hướng (Directional Slide + Fade + Scale + Stagger) */
+            function switchTab(nextTabId, options = {}) {
+                const { shouldScroll = true, updateHash = true, skipExitAnim = false } = options;
+                if (!VALID_TABS.includes(nextTabId)) return;
+
+                if (state.isAllViewMode) {
+                    state.activeTab = nextTabId;
+                    syncNavigationIndicators();
+                    if (updateHash && history.replaceState) {
+                        history.replaceState(null, '', `#${nextTabId}`);
+                    }
+                    const targetPanel = document.getElementById(`panel-${nextTabId}`);
+                    if (targetPanel && shouldScroll) {
+                        const offsetTop = targetPanel.getBoundingClientRect().top + window.scrollY - 135;
+                        window.scrollTo({ top: Math.max(0, offsetTop), behavior: 'smooth' });
+                    }
+                    return;
+                }
+
+                const prevTabId = state.activeTab;
+                const oldIndex = VALID_TABS.indexOf(prevTabId);
+                const newIndex = VALID_TABS.indexOf(nextTabId);
+                const isMovingForward = newIndex >= oldIndex;
+
+                state.activeTab = nextTabId;
+                syncNavigationIndicators();
+
+                if (updateHash && history.replaceState) {
+                    history.replaceState(null, '', `#${nextTabId}`);
+                }
+
+                const oldPanel = document.getElementById(`panel-${prevTabId}`);
+                const newPanel = document.getElementById(`panel-${nextTabId}`);
+                if (!newPanel) return;
+
+                const revealNewPanel = () => {
+                    dom.tabPanels.forEach((panel) => {
+                        cleanPanelAnimClasses(panel);
+                        if (panel === newPanel) {
+                            panel.classList.remove('hidden', 'is-visible');
+                            void panel.offsetWidth;
+                            panel.classList.add(
+                                isMovingForward ? 'anim-enter-right' : 'anim-enter-left',
+                                'is-visible'
+                            );
+                        } else {
+                            panel.classList.add('hidden');
+                            panel.classList.remove('is-visible');
+                        }
+                    });
+
+                    dom.tabFooterNavs.forEach((nav) => nav.classList.remove('hidden'));
+                    ensureChartsForTab(nextTabId);
+                    if (nextTabId === 'video-tai-nguyen' && state.activeVideoSource === 'guide-canvas') {
+                        WebGuidePlayer.renderFrame();
+                    } else if (nextTabId !== 'video-tai-nguyen') {
+                        WebGuidePlayer.pause();
+                    }
+                    state.isTransitioning = false;
+                };
+
+                if (shouldScroll && dom.tabBarAnchor) {
+                    const navHeight = dom.navbar ? dom.navbar.offsetHeight : 80;
+                    const targetTop = dom.tabBarAnchor.getBoundingClientRect().top + window.scrollY - navHeight;
+                    if (window.scrollY > targetTop + 20 || window.scrollY < targetTop - 160) {
+                        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+                    }
+                }
+
+                if (!skipExitAnim && oldPanel && oldPanel !== newPanel && !oldPanel.classList.contains('hidden')) {
+                    state.isTransitioning = true;
+                    cleanPanelAnimClasses(oldPanel);
+                    oldPanel.classList.add(isMovingForward ? 'anim-exit-left' : 'anim-exit-right');
+                    setTimeout(revealNewPanel, 210);
+                } else {
+                    revealNewPanel();
+                }
+            }
+
+            /* Chuyển đổi giữa "Chế độ: Từng thẻ" và "Xem tất cả" */
+            function toggleViewMode() {
+                state.isAllViewMode = !state.isAllViewMode;
+                syncNavigationIndicators();
+
+                if (state.isAllViewMode) {
+                    dom.tabPanels.forEach((panel) => {
+                        cleanPanelAnimClasses(panel);
+                        panel.classList.remove('hidden');
+                        panel.classList.add('anim-enter-all', 'is-visible');
+                    });
+                    dom.tabFooterNavs.forEach((nav) => nav.classList.add('hidden'));
+                    dom.viewModeIcon.className = 'fa-solid fa-layer-group text-emerald-600';
+                    dom.viewModeText.textContent = 'Xem tất cả';
+                    dom.drawerViewLabel.textContent = 'Chuyển sang chế độ: Từng thẻ';
+                    ensureAllCharts();
+                } else {
+                    dom.viewModeIcon.className = 'fa-solid fa-folder-open text-brand-600';
+                    dom.viewModeText.textContent = 'Chế độ: Từng thẻ';
+                    dom.drawerViewLabel.textContent = 'Chuyển sang chế độ: Xem Tất Cả';
+                    switchTab(state.activeTab, { shouldScroll: true, updateHash: true, skipExitAnim: true });
+                }
+            }
+
+            /* Ngăn kéo Menu Mục lục nhanh (Slide-over Drawer) */
+            function openDrawer() {
+                dom.tocBackdrop.classList.remove('hidden');
+                void dom.tocBackdrop.offsetWidth;
+                dom.tocBackdrop.classList.remove('opacity-0');
+                dom.tocDrawer.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeDrawer() {
+                dom.tocBackdrop.classList.add('opacity-0');
+                dom.tocDrawer.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+                setTimeout(() => {
+                    dom.tocBackdrop.classList.add('hidden');
+                }, 300);
+            }
+
+            /* Cập nhật UI khi cuộn trang bằng requestAnimationFrame (60fps) */
+            function handleScrollFrame() {
+                const scrollY = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+
+                if (dom.readingProgress) {
+                    dom.readingProgress.style.width = `${percent}%`;
+                }
+
+                // Hiệu ứng thu gọn nhẹ thanh điều hướng khi cuộn sâu
+                if (dom.navbar && dom.navbarInner) {
+                    if (scrollY > 60) {
+                        dom.navbar.classList.add('navbar-compact');
+                        dom.navbarInner.classList.replace('h-20', 'h-16');
+                        if (dom.tabBarAnchor) dom.tabBarAnchor.style.top = '64px';
+                    } else {
+                        dom.navbar.classList.remove('navbar-compact');
+                        dom.navbarInner.classList.replace('h-16', 'h-20');
+                        if (dom.tabBarAnchor) dom.tabBarAnchor.style.top = '80px';
+                    }
+                }
+
+                // Nút cuộn lên đầu trang
+                if (dom.backToTop) {
+                    if (scrollY > 450) {
+                        dom.backToTop.classList.remove('hidden');
+                        dom.backToTop.classList.add('flex');
+                    } else {
+                        dom.backToTop.classList.add('hidden');
+                        dom.backToTop.classList.remove('flex');
+                    }
+                }
+
+                state.scrollTicking = false;
+            }
+
+            function onScroll() {
+                if (!state.scrollTicking) {
+                    state.scrollTicking = true;
+                    requestAnimationFrame(handleScrollFrame);
+                }
+            }
+
+            /* Tự động căn chỉnh kích thước Sliding Pill và Chart.js khi khung nhìn thay đổi */
+            function setupObservers() {
+                let resizeTimer = null;
+                window.addEventListener('resize', () => {
+                    updateSlidingPill(false);
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(() => {
+                        Object.values(state.charts).forEach((chart) => {
+                            if (chart && typeof chart.resize === 'function') {
+                                chart.resize();
+                            }
+                        });
+                    }, 120);
+                }, { passive: true });
+            }
+
+            /* Phím tắt điều hướng (1-6, Mũi tên trái/phải, Escape) */
+            function handleKeydown(e) {
+                if (e.key === 'Escape' && !dom.tocDrawer.classList.contains('translate-x-full')) {
+                    closeDrawer();
+                    return;
+                }
+
+                const tag = document.activeElement ? document.activeElement.tagName : '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) {
+                    return;
+                }
+
+                if (['1', '2', '3', '4', '5', '6'].includes(e.key)) {
+                    const idx = parseInt(e.key, 10) - 1;
+                    if (VALID_TABS[idx]) {
+                        closeDrawer();
+                        switchTab(VALID_TABS[idx], { shouldScroll: true });
+                    }
+                } else if (!state.isAllViewMode && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+                    const currentIndex = VALID_TABS.indexOf(state.activeTab);
+                    if (e.key === 'ArrowRight' && currentIndex < VALID_TABS.length - 1) {
+                        switchTab(VALID_TABS[currentIndex + 1], { shouldScroll: true });
+                    } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                        switchTab(VALID_TABS[currentIndex - 1], { shouldScroll: true });
+                    }
+                }
+            }
+
+            function bindEvents() {
+                dom.tabButtons.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        switchTab(btn.dataset.tab, { shouldScroll: true });
+                    });
+                });
+
+                document.querySelectorAll('[data-tab-target]').forEach((trigger) => {
+                    trigger.addEventListener('click', () => {
+                        const target = trigger.dataset.tabTarget;
+                        closeDrawer();
+                        switchTab(target, { shouldScroll: true });
+                    });
+                });
+
+                // Video Source Switching
+                dom.videoSourceBtns.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        switchVideoSource(btn.dataset.videoSource);
+                    });
+                });
+
+                // Canvas Video Guide Controls
+                if (dom.guidePlayBtn) {
+                    dom.guidePlayBtn.addEventListener('click', () => WebGuidePlayer.togglePlay());
+                }
+                if (dom.guideRestartBtn) {
+                    dom.guideRestartBtn.addEventListener('click', () => {
+                        WebGuidePlayer.seekToSeconds(0);
+                        WebGuidePlayer.play();
+                    });
+                }
+                if (dom.guideSpeedBtn) {
+                    dom.guideSpeedBtn.addEventListener('click', () => WebGuidePlayer.cycleSpeed());
+                }
+                if (dom.guideScrubber) {
+                    dom.guideScrubber.addEventListener('input', (e) => {
+                        const ratio = Number(e.target.value) / 1000;
+                        WebGuidePlayer.seekToSeconds(ratio * 25);
+                    });
+                }
+                dom.guideChapterBtns.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const sceneIdx = Number(btn.dataset.guideScene || 0);
+                        WebGuidePlayer.seekToSeconds(sceneIdx * 5);
+                        WebGuidePlayer.play();
+                    });
+                });
+
+                dom.viewModeToggle.addEventListener('click', toggleViewMode);
+                dom.drawerToggleViewBtn.addEventListener('click', () => {
+                    closeDrawer();
+                    toggleViewMode();
+                });
+
+                if (dom.openTocBtn) dom.openTocBtn.addEventListener('click', openDrawer);
+                if (dom.floatingMenuBtn) dom.floatingMenuBtn.addEventListener('click', openDrawer);
+                if (dom.closeTocBtn) dom.closeTocBtn.addEventListener('click', closeDrawer);
+                if (dom.tocBackdrop) dom.tocBackdrop.addEventListener('click', closeDrawer);
+
+                dom.backToTop.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+
+                window.addEventListener('scroll', onScroll, { passive: true });
+                window.addEventListener('keydown', handleKeydown);
+                window.addEventListener('hashchange', () => {
+                    const hash = window.location.hash.replace('#', '');
+                    if (VALID_TABS.includes(hash)) {
+                        switchTab(hash, { shouldScroll: true, updateHash: false });
+                    }
+                });
+            }
+
+            function init() {
+                cacheDOM();
+                WebGuidePlayer.init();
+                bindEvents();
+                setupObservers();
+
+                const initialHash = window.location.hash.replace('#', '');
+                const startTab = VALID_TABS.includes(initialHash) ? initialHash : 'doi-moi';
+                switchTab(startTab, { shouldScroll: false, updateHash: false, skipExitAnim: true });
+
+                // Đảm bảo thanh trượt chỉ báo căn chỉnh chính xác sau khi font tải xong
+                requestAnimationFrame(() => updateSlidingPill(false));
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(() => updateSlidingPill(false));
+                }
+
+                handleScrollFrame();
+            }
+
+            return {
+                init,
+                switchTab,
+                switchVideoSource,
+                handleImageFallback
+            };
+        })();
+
+        document.addEventListener('DOMContentLoaded', TechVisionApp.init);
+    </script>
+</body>
+</html>
