@@ -229,6 +229,33 @@
             font-weight: 600;
         }
 
+        /* Trợ lý AI "Hướng dẫn tân thủ" - Animations & Chat Styling */
+        @keyframes aiWindowPopIn {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 18px, 0) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        .ai-chat-window-enter {
+            animation: aiWindowPopIn 0.34s var(--ease-out-expo) forwards;
+        }
+
+        @keyframes aiDotBounce {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+            40% { transform: translateY(-5px); opacity: 1; }
+        }
+
+        .ai-typing-dot {
+            animation: aiDotBounce 1.2s infinite ease-in-out;
+        }
+        .ai-typing-dot:nth-child(2) { animation-delay: 0.16s; }
+        .ai-typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
         /* Respect Reduced Motion Preference */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
@@ -295,15 +322,105 @@
         </div>
     </nav>
 
+    <!-- Nút Trợ Lý AI Nổi Góc Dưới Bên Trái: "Hướng dẫn tân thủ" -->
+    <div id="ai-assistant-root" class="fixed bottom-6 left-4 sm:left-6 z-50 flex flex-col items-start">
+        <!-- Cửa sổ trò chuyện AI "Hướng dẫn tân thủ" -->
+        <div id="ai-chat-window" role="dialog" aria-label="Trợ lý AI Hướng dẫn tân thủ" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-[410px] max-w-[420px] bg-white rounded-3xl shadow-2xl border border-slate-200/90 overflow-hidden flex flex-col" style="height: min(580px, calc(100vh - 115px));">
+            <!-- Header Cửa sổ Trợ lý AI -->
+            <div class="bg-gradient-to-r from-slate-900 via-brand-900 to-indigo-900 text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0 border-b border-white/10">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-400 to-brand-500 text-slate-950 flex items-center justify-center shadow-md shrink-0">
+                        <i class="fa-solid fa-robot text-lg"></i>
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-slate-900"></span>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <h3 class="font-bold text-sm sm:text-base text-white truncate">Hướng dẫn tân thủ</h3>
+                            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 rounded-md shrink-0">AI</span>
+                        </div>
+                        <p class="text-[11px] text-blue-200 truncate">Chuyên gia TechVision2026 &amp; CNTT - Tự động hóa</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                    <button id="ai-clear-chat-btn" type="button" title="Làm mới cuộc trò chuyện" aria-label="Làm mới cuộc trò chuyện" class="w-8 h-8 rounded-xl text-blue-200 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-rotate-right text-xs"></i>
+                    </button>
+                    <button id="ai-close-chat-btn" type="button" title="Thu gọn trợ lý" aria-label="Thu gọn trợ lý" class="w-8 h-8 rounded-xl text-blue-200 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh công cụ định hướng nhanh trong khung chat -->
+            <div class="bg-slate-50 px-3.5 py-2 border-b border-slate-200/80 flex items-center justify-between gap-2 text-[11px] text-slate-600 shrink-0">
+                <span class="inline-flex items-center gap-1.5 font-medium text-brand-700">
+                    <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+                    Tích hợp dữ liệu Web &amp; Nguồn chính thống
+                </span>
+                <span id="ai-current-context-badge" class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 font-semibold truncate max-w-[140px]">
+                    Thẻ 01
+                </span>
+            </div>
+
+            <!-- Khu vực tin nhắn (Scrollable Chat Feed) -->
+            <div id="ai-messages-container" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/70">
+                <!-- Tin nhắn chào mừng khởi tạo từ JS -->
+            </div>
+
+            <!-- Gợi ý câu hỏi nhanh (Quick Prompts) -->
+            <div id="ai-quick-prompts" class="px-3.5 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+                <button type="button" data-ai-prompt="Hướng dẫn mình cách sử dụng nhanh các tính năng trên trang web TechVision2026" class="ai-prompt-chip shrink-0 px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-brand-700 border border-blue-200/70 text-[11px] font-semibold transition-colors">
+                    🧭 Cách dùng web
+                </button>
+                <button type="button" data-ai-prompt="Tóm tắt các số liệu nổi bật giai đoạn 2000-2036 của ngành CNTT & Tự động hóa trên trang" class="ai-prompt-chip shrink-0 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/70 text-[11px] font-semibold transition-colors">
+                    📊 Số liệu 2000–2036
+                </button>
+                <button type="button" data-ai-prompt="Ngành CNTT và Tự động hóa hiện nay cần những kỹ năng gì và có nguồn tài liệu chính thống nào để học?" class="ai-prompt-chip shrink-0 px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 text-[11px] font-semibold transition-colors">
+                    🤖 Kỹ năng &amp; Tài liệu chuẩn
+                </button>
+                <button type="button" data-ai-prompt="So sánh sự khác biệt giữa Cobot, Digital Twin và IIoT trong nhà máy thông minh" class="ai-prompt-chip shrink-0 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/70 text-[11px] font-semibold transition-colors">
+                    🏭 Cobot &amp; Digital Twin
+                </button>
+            </div>
+
+            <!-- Thanh nhập câu hỏi -->
+            <form id="ai-chat-form" class="p-3 bg-white border-t border-slate-200 flex items-end gap-2 shrink-0">
+                <div class="flex-1 relative">
+                    <textarea
+                        id="ai-chat-input"
+                        rows="1"
+                        placeholder="Hỏi về trang web hoặc ngành CNTT & Tự động hóa..."
+                        class="w-full resize-none rounded-2xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none max-h-24 leading-snug"
+                    ></textarea>
+                </div>
+                <button id="ai-send-btn" type="submit" aria-label="Gửi câu hỏi" class="w-10 h-10 rounded-2xl bg-brand-700 hover:bg-brand-800 disabled:bg-slate-300 text-white flex items-center justify-center shrink-0 shadow-md transition-all active:scale-95">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Nút Bấm Nổi Kích Hoạt "Hướng dẫn tân thủ" -->
+        <button id="ai-launcher-btn" type="button" aria-expanded="false" aria-controls="ai-chat-window" title="Mở trợ lý AI Hướng dẫn tân thủ" class="group relative flex items-center gap-2.5 pl-3.5 pr-4 sm:pr-5 py-3 rounded-full bg-gradient-to-r from-slate-900 via-brand-800 to-indigo-800 hover:from-brand-800 hover:to-indigo-700 text-white shadow-xl shadow-brand-950/30 border border-cyan-400/40 transition-all hover:scale-105 active:scale-95">
+            <span class="relative flex items-center justify-center w-8 h-8 rounded-full bg-cyan-400 text-slate-950 font-bold shadow-sm">
+                <i class="fa-solid fa-robot text-sm group-hover:rotate-12 transition-transform"></i>
+                <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-900"></span>
+            </span>
+            <div class="text-left">
+                <span class="block font-bold text-xs sm:text-sm leading-tight tracking-tight">Hướng dẫn tân thủ</span>
+                <span class="hidden sm:block text-[10px] text-cyan-200/90 leading-tight">Trợ lý AI CNTT &amp; Tự động hóa</span>
+            </div>
+        </button>
+    </div>
+
     <!-- Nút Nổi Góc Dưới Bên Phải (Mục lục nhanh + Cuộn lên đầu) -->
-    <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
+    <div class="fixed bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end gap-3">
         <button id="back-to-top" type="button" title="Cuộn lên đầu trang" aria-label="Cuộn lên đầu trang" class="hidden w-12 h-12 rounded-full bg-white text-slate-700 hover:text-brand-700 border border-slate-200 shadow-lg hover:shadow-xl items-center justify-center transition-all hover:-translate-y-1">
             <i class="fa-solid fa-arrow-up text-lg"></i>
         </button>
         
-        <button id="floating-menu-btn" type="button" title="Mở Menu Điều Hướng Nhanh" class="flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-brand-700 hover:bg-brand-800 text-white shadow-xl hover:shadow-brand-500/30 transition-all hover:scale-105 active:scale-95">
+        <button id="floating-menu-btn" type="button" title="Mở Menu Điều Hướng Nhanh" class="flex items-center gap-2.5 px-4 sm:px-5 py-3.5 rounded-full bg-brand-700 hover:bg-brand-800 text-white shadow-xl hover:shadow-brand-500/30 transition-all hover:scale-105 active:scale-95">
             <i class="fa-solid fa-compass text-lg"></i>
-            <span class="font-semibold text-sm">Mục lục nhanh</span>
+            <span class="font-semibold text-xs sm:text-sm">Mục lục nhanh</span>
         </button>
     </div>
 
@@ -1675,6 +1792,15 @@
     <script>
         const TechVisionApp = (() => {
             const VALID_TABS = ['doi-moi', 'xu-huong', 'dinh-huong', 'du-lieu', 'he-thong-hoa', 'video-tai-nguyen'];
+            const TAB_LABELS = {
+                'doi-moi': 'Thẻ 01: Đổi mới Đất nước',
+                'xu-huong': 'Thẻ 02: Xu hướng CNTT',
+                'dinh-huong': 'Thẻ 03: Kỹ thuật & Tự động hóa',
+                'du-lieu': 'Thẻ 04: Dữ liệu & Dự báo',
+                'he-thong-hoa': 'Thẻ 05: Hệ thống hóa Lịch sử',
+                'video-tai-nguyen': 'Thẻ 06: Video & Liên kết'
+            };
+
             const CHART_TAB_MAP = {
                 'du-lieu': ['aiNativeChart', 'adoptionChart', 'workforceChart', 'ictRevenueChart', 'globalSpendingChart'],
                 'he-thong-hoa': ['historyITChart', 'historyAutoChart']
@@ -1708,6 +1834,467 @@
             };
 
             const dom = {};
+
+            /* ===================================================================== */
+            /* MODULE TRỢ LÝ AI "HƯỚNG DẪN TÂN THỦ" (GÓC DƯỚI BÊN TRÁI)               */
+            /* ===================================================================== */
+            const NoviceGuideAI = (() => {
+                const GEMINI_MODEL = 'gemini-3-flash-preview';
+                const apiKey = ""; // Canvas tự động cung cấp khóa API lúc thực thi
+
+                const WEBSITE_KNOWLEDGE_BASE = `
+BẠN LÀ "HƯỚNG DẪN TÂN THỦ" — Trợ lý AI thông minh được tích hợp trực tiếp tại góc dưới bên trái của trang web "TechVision2026 — Đổi Mới & Tương Lai Số 2026".
+
+NHIỆM VỤ CHÍNH CỦA BẠN:
+1. Hướng dẫn người dùng mới ("tân thủ") khám phá và sử dụng hiệu quả mọi tính năng của trang web TechVision2026.
+2. Trả lời chính xác, dễ hiểu mọi câu hỏi liên quan đến nội dung, biểu đồ, số liệu trên trang web TechVision2026.
+3. Tư vấn chuyên sâu, cập nhật về ngành "Công nghệ Thông tin (CNTT) và Kỹ thuật Tự động hóa" (lộ trình học tập, công nghệ cốt lõi, xu hướng nghề nghiệp, ứng dụng công nghiệp 4.0).
+4. Sử dụng Google Search Grounding để tra cứu và trích dẫn các nguồn chính thống, uy tín bên ngoài (như Cổng Chuyển đổi số Quốc gia dx.gov.vn, Bộ KH&CN most.gov.vn, Bộ TT&TT, Stanford AI Index, IFR Robotics, World Economic Forum WEF, IEEE, Gartner, MIT Technology Review...) khi người dùng hỏi thông tin mở rộng hoặc cần xác thực dữ liệu.
+
+CẤU TRÚC & NỘI DUNG CHI TIẾT CỦA TRANG WEB TECHVISION2026:
+- Thanh điều hướng & Thanh 6 thẻ chuyên mục (Tab Bar):
+  + [Thẻ 01 - Đổi mới Đất nước] (#doi-moi): Hạ tầng 5G & Data Center quốc gia, Chính phủ số/Kinh tế số/Xã hội số, dịch chuyển từ Chính phủ điện tử sang "Chính phủ nhận thức" (Cognitive Gov) và từ thu hút FDI sang làm chủ Core AI / LLM nội địa.
+  + [Thẻ 02 - Xu hướng CNTT] (#xu-huong): Chuyển từ gia công (Outsourcing) sang Product & R&D; Cloud-Native & Edge Computing; bảo mật Zero-Trust; tác động của GenAI & Agentic AI (từ viết mã thủ công sang Prompt Engineering và AI Auditing).
+  + [Thẻ 03 - Kỹ thuật & Tự động hóa] (#dinh-huong): Robot cộng tác (Cobots), Vi mạch bán dẫn & cảm biến biên IIoT, Nhà máy thông minh (Smart Factory) & Bản sao số (Digital Twin), Tự động hóa xanh (Green Automation - ESG), Bảo trì dự đoán (Predictive Maintenance, Uptime 99.9%) và phát triển nhân lực chất lượng cao.
+  + [Thẻ 04 - Dữ liệu & Dự báo] (#du-lieu): Gồm 5 biểu đồ tương tác Chart.js:
+    1) Tăng trưởng phần mềm AI-Native ($45B năm 2026 -> $600B năm 2036) vs Phần mềm truyền thống ($350B -> $90B).
+    2) Tỷ lệ áp dụng Smart Factory (15% -> 85%), IIoT (35% -> 95%), Cobots (10% -> 75%) giai đoạn 2026–2036.
+    3) Nhu cầu kỹ năng nhân lực năm 2036: 55% Quản trị AI / Prompting, 35% Thiết kế Hệ thống / Strategy, 10% Công việc thủ công / Lặp lại.
+    4) Doanh thu Công nghiệp ICT Việt Nam 2023–2026: 138.5 tỷ USD (2023) -> 148.0 (2024) -> 156.5 (2025) -> 165.0 tỷ USD (2026).
+    5) Chi tiêu CNTT & Tự động hóa toàn cầu 2023–2026: 4.7 nghìn tỷ USD (2023) -> 5.1 (2024) -> 5.5 (2025) -> 6.0 nghìn tỷ USD (2026).
+  + [Thẻ 05 - Hệ thống hóa Lịch sử] (#he-thong-hoa): 3 bảng thống kê 26 năm (2000–2026) và 2 biểu đồ lịch sử:
+    * Bảng 1 (CNTT VN): Năm 2000 (~0.3 tỷ USD, <0.5% GDP, 10.000 lao động) -> 2010 (2.0 tỷ USD, ~2% GDP, 250.000 lao động) -> 2019 (112.5 tỷ USD, 14.3% GDP, 1.030.000 lao động) -> 2023 (138.5 tỷ USD, 15.0% GDP, 1.500.000 lao động) -> 2026 (165.0 tỷ USD, ~16.5% GDP, 1.850.000 lao động).
+    * Bảng 2 (Tự động hóa VN): Năm 2000 (~50 triệu USD, <100 robot, 0% AI/IoT) -> 2010 (350 triệu USD, ~1.500 robot, <2% AI/IoT) -> 2019 (1.250 triệu USD, ~15.000 robot, 15% AI/IoT) -> 2023 (2.800 triệu USD, ~32.000 robot, 35% AI/IoT) -> 2026 (4.500 triệu USD, ~55.000 robot, 62% AI/IoT).
+    * Bảng 3: Lộ trình 4 giai đoạn Tự động hóa (2000-2005 Relay/Khí nén -> 2006-2012 PLC/HMI/SCADA -> 2013-2019 Robotic Arm/ERP -> 2020-2026 Digital Twin/Machine Vision/Cobot/AI).
+  + [Thẻ 06 - Video & Liên kết] (#video-tai-nguyen): Trình phát video đa chế độ 16:9 (Video VTV24 10 công nghệ 2026, Video VTV24 AI & Nhân lực Nhật Bản, và Video đồ họa chuyển động Hướng dẫn sử dụng Web) cùng 4 nhóm kho liên kết chính thống.
+- Tính năng điều hướng tiện ích:
+  + Phím tắt bàn phím: Nhấn phím số 1 đến 6 để mở nhanh từng thẻ; mũi tên Trái/Phải để lùi/tiến thẻ.
+  + Nút "Chế độ: Từng thẻ / Xem tất cả" trên thanh thẻ dính giúp hiển thị một thẻ gọn gàng hoặc mở toàn bộ 6 chuyên mục cùng lúc.
+  + Nút "Mục lục nhanh" ở góc dưới bên phải mở ngăn kéo danh mục chi tiết.
+
+QUY TẮC TRẢ LỜI:
+- Xưng hô thân thiện, nhiệt tình như người hướng dẫn đồng hành (gọi người dùng là "bạn", tự xưng là "Hướng dẫn tân thủ" hoặc "mình").
+- Trình bày ngắn gọn, rõ ràng, chia ý gạch đầu dòng hoặc in đậm các từ khóa/con số quan trọng để dễ đọc trong khung chat nhỏ.
+- Khi nhắc đến chuyên mục nào trên trang web, hãy nêu rõ tên thẻ (ví dụ: Thẻ 04: Dữ liệu & Dự báo) để người dùng dễ bấm nút chuyển tới.
+- Luôn ưu tiên sự chính xác, khách quan và dẫn nguồn chính thống khi trả lời các câu hỏi chuyên ngành CNTT & Tự động hóa.
+`;
+
+                let isOpen = false;
+                let isBusy = false;
+                let chatHistory = [];
+
+                function escapeHtml(str) {
+                    return String(str)
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;')
+                        .replace(/'/g, '&#39;');
+                }
+
+                /* Định dạng Markdown cơ bản sang HTML an toàn, đẹp mắt */
+                function formatRichText(rawText) {
+                    const escaped = escapeHtml(rawText || '');
+                    const lines = escaped.split('\n');
+                    let html = '';
+                    let inList = false;
+
+                    const formatInline = (line) => {
+                        return line
+                            .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-slate-900">$1</strong>')
+                            .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-100 text-brand-700 font-mono text-[11px]">$1</code>')
+                            .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-800 underline font-medium">$1</a>');
+                    };
+
+                    lines.forEach((rawLine) => {
+                        const trimmed = rawLine.trim();
+                        if (/^[-*•]\s+/.test(trimmed)) {
+                            if (!inList) {
+                                html += '<ul class="list-disc pl-4 space-y-1 my-1.5">';
+                                inList = true;
+                            }
+                            const itemText = trimmed.replace(/^[-*•]\s+/, '');
+                            html += `<li>${formatInline(itemText)}</li>`;
+                        } else {
+                            if (inList) {
+                                html += '</ul>';
+                                inList = false;
+                            }
+                            if (trimmed === '') {
+                                html += '<div class="h-1.5"></div>';
+                            } else {
+                                html += `<p class="leading-relaxed">${formatInline(rawLine)}</p>`;
+                            }
+                        }
+                    });
+
+                    if (inList) html += '</ul>';
+                    return html;
+                }
+
+                /* Phát hiện các thẻ liên quan được nhắc đến để hiển thị nút chuyển nhanh */
+                function detectRelatedTabs(text) {
+                    const lower = (text || '').toLowerCase();
+                    const matches = [];
+                    const rules = [
+                        { id: 'doi-moi', label: 'Mở Thẻ 01: Đổi mới Đất nước', keys: ['thẻ 01', 'thẻ 1', 'đổi mới đất nước', 'cognitive gov', '5g'] },
+                        { id: 'xu-huong', label: 'Mở Thẻ 02: Xu hướng CNTT', keys: ['thẻ 02', 'thẻ 2', 'xu hướng cntt', 'agentic ai', 'zero-trust', 'cloud-native'] },
+                        { id: 'dinh-huong', label: 'Mở Thẻ 03: Kỹ thuật & Tự động hóa', keys: ['thẻ 03', 'thẻ 3', 'tự động hóa', 'cobot', 'digital twin', 'bảo trì dự đoán', 'tự động hóa xanh'] },
+                        { id: 'du-lieu', label: 'Mở Thẻ 04: Dữ liệu & Dự báo', keys: ['thẻ 04', 'thẻ 4', 'dữ liệu', 'dự báo', 'biểu đồ', '2036', 'ai-native'] },
+                        { id: 'he-thong-hoa', label: 'Mở Thẻ 05: Hệ thống hóa Lịch sử', keys: ['thẻ 05', 'thẻ 5', 'lịch sử', '2000', 'bảng 1', 'bảng 2', 'bảng 3', 'plc', 'scada'] },
+                        { id: 'video-tai-nguyen', label: 'Mở Thẻ 06: Video & Liên kết', keys: ['thẻ 06', 'thẻ 6', 'video', 'liên kết', 'vtv24', 'hướng dẫn web'] }
+                    ];
+
+                    rules.forEach((rule) => {
+                        if (rule.keys.some((k) => lower.includes(k))) {
+                            matches.push({ id: rule.id, label: rule.label });
+                        }
+                    });
+                    return matches.slice(0, 2);
+                }
+
+                function scrollToBottom() {
+                    if (!dom.aiMessagesContainer) return;
+                    dom.aiMessagesContainer.scrollTop = dom.aiMessagesContainer.scrollHeight;
+                }
+
+                function appendUserMessage(text) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'flex justify-end';
+                    wrapper.innerHTML = `
+                        <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-brand-700 text-white px-3.5 py-2.5 text-xs sm:text-[13px] shadow-sm leading-relaxed">
+                            ${escapeHtml(text).replace(/\n/g, '<br>')}
+                        </div>
+                    `;
+                    dom.aiMessagesContainer.appendChild(wrapper);
+                    scrollToBottom();
+                }
+
+                function appendAssistantMessage(text, sources = [], relatedTabs = []) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'flex items-start gap-2.5';
+
+                    let sourcesHtml = '';
+                    if (sources && sources.length > 0) {
+                        const uniqueSources = [];
+                        const seenUris = new Set();
+                        sources.forEach((s) => {
+                            if (s.uri && !seenUris.has(s.uri)) {
+                                seenUris.add(s.uri);
+                                uniqueSources.push(s);
+                            }
+                        });
+
+                        if (uniqueSources.length > 0) {
+                            sourcesHtml = `
+                                <div class="mt-2.5 pt-2 border-t border-slate-100">
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1">
+                                        <i class="fa-solid fa-book-bookmark text-emerald-600"></i> Nguồn chính thống tham chiếu:
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${uniqueSources.slice(0, 4).map((src) => `
+                                            <a href="${escapeHtml(src.uri)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50/90 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 text-[10px] font-medium transition-colors max-w-full">
+                                                <i class="fa-solid fa-link text-[9px] shrink-0"></i>
+                                                <span class="truncate max-w-[180px]">${escapeHtml(src.title || src.uri)}</span>
+                                            </a>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    }
+
+                    let navButtonsHtml = '';
+                    if (relatedTabs && relatedTabs.length > 0) {
+                        navButtonsHtml = `
+                            <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap gap-1.5">
+                                ${relatedTabs.map((t) => `
+                                    <button type="button" data-ai-jump-tab="${t.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] font-semibold transition-colors">
+                                        <i class="fa-solid fa-compass text-[10px]"></i>
+                                        <span>${escapeHtml(t.label)}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+
+                    wrapper.innerHTML = `
+                        <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                            <i class="fa-solid fa-robot text-xs"></i>
+                        </div>
+                        <div class="flex-1 min-w-0 rounded-2xl rounded-tl-sm bg-white border border-slate-200/90 px-3.5 py-2.5 text-xs sm:text-[13px] text-slate-700 shadow-sm">
+                            ${formatRichText(text)}
+                            ${navButtonsHtml}
+                            ${sourcesHtml}
+                        </div>
+                    `;
+
+                    wrapper.querySelectorAll('[data-ai-jump-tab]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const targetTab = btn.dataset.aiJumpTab;
+                            switchTab(targetTab, { shouldScroll: true });
+                        });
+                    });
+
+                    dom.aiMessagesContainer.appendChild(wrapper);
+                    scrollToBottom();
+                }
+
+                function showTypingIndicator() {
+                    const el = document.createElement('div');
+                    el.id = 'ai-typing-indicator';
+                    el.className = 'flex items-start gap-2.5';
+                    el.innerHTML = `
+                        <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                            <i class="fa-solid fa-robot text-xs"></i>
+                        </div>
+                        <div class="rounded-2xl rounded-tl-sm bg-white border border-slate-200/90 px-4 py-3 shadow-sm flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-brand-500 ai-typing-dot"></span>
+                            <span class="w-2 h-2 rounded-full bg-brand-500 ai-typing-dot"></span>
+                            <span class="w-2 h-2 rounded-full bg-brand-500 ai-typing-dot"></span>
+                            <span class="text-[11px] text-slate-400 ml-1.5 font-medium">Đang tra cứu &amp; tổng hợp...</span>
+                        </div>
+                    `;
+                    dom.aiMessagesContainer.appendChild(el);
+                    scrollToBottom();
+                }
+
+                function removeTypingIndicator() {
+                    const el = document.getElementById('ai-typing-indicator');
+                    if (el) el.remove();
+                }
+
+                /* Gọi Gemini API kèm Google Search Grounding & Exponential Backoff */
+                async function fetchGeminiWithRetry(userMessage) {
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+                    const currentTabLabel = TAB_LABELS[state.activeTab] || 'Thẻ 01';
+                    const contextualUserPrompt = `[Ngữ cảnh hiện tại: Người dùng đang xem "${currentTabLabel}"${state.isAllViewMode ? ' ở chế độ Xem tất cả' : ''}]\nCâu hỏi của người dùng: ${userMessage}`;
+
+                    const contents = [
+                        ...chatHistory.slice(-8),
+                        { role: 'user', parts: [{ text: contextualUserPrompt }] }
+                    ];
+
+                    const payload = {
+                        contents,
+                        tools: [{ google_search: {} }],
+                        systemInstruction: {
+                            parts: [{ text: WEBSITE_KNOWLEDGE_BASE }]
+                        }
+                    };
+
+                    const delays = [1000, 2000, 4000];
+                    let lastError = null;
+
+                    for (let attempt = 0; attempt <= delays.length; attempt++) {
+                        try {
+                            const response = await fetch(apiUrl, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(payload)
+                            });
+
+                            if (!response.ok) {
+                                throw new Error(`HTTP ${response.status}`);
+                            }
+
+                            const result = await response.json();
+                            const candidate = result?.candidates?.[0];
+                            const textPart = candidate?.content?.parts?.find((p) => p.text)?.text;
+
+                            if (!textPart) {
+                                throw new Error('Empty model response');
+                            }
+
+                            // Trích xuất nguồn tham chiếu chính thống từ groundingMetadata
+                            let sources = [];
+                            const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
+                            if (Array.isArray(attributions)) {
+                                sources = attributions
+                                    .map((attr) => ({
+                                        uri: attr.web?.uri,
+                                        title: attr.web?.title
+                                    }))
+                                    .filter((s) => s.uri && s.title);
+                            }
+
+                            // Cập nhật lịch sử hội thoại
+                            chatHistory.push({ role: 'user', parts: [{ text: userMessage }] });
+                            chatHistory.push({ role: 'model', parts: [{ text: textPart }] });
+
+                            return { text: textPart, sources };
+                        } catch (err) {
+                            lastError = err;
+                            if (attempt < delays.length) {
+                                await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
+                            }
+                        }
+                    }
+
+                    throw lastError || new Error('Request failed');
+                }
+
+                /* Dự phòng trả lời thông minh cục bộ nếu mất kết nối mạng */
+                function buildOfflineFallbackReply(query) {
+                    const q = query.toLowerCase();
+                    if (q.includes('cách dùng') || q.includes('sử dụng') || q.includes('phím tắt') || q.includes('tính năng')) {
+                        return {
+                            text: 'Chào bạn! Để khám phá nhanh **TechVision2026**, bạn có thể dùng các tính năng sau:\n- **Thanh 6 chuyên mục (01–06):** Bấm trực tiếp vào từng thẻ để xem nội dung chuyên sâu.\n- **Phím tắt bàn phím:** Nhấn phím **1 đến 6** để mở nhanh thẻ tương ứng, hoặc phím mũi tên **← / →** để chuyển tiếp.\n- **Chế độ xem:** Nhấn nút **Chế độ: Từng thẻ / Xem tất cả** trên thanh thẻ dính.\n- **Mục lục nhanh:** Mở nút ở góc dưới bên phải để xem tóm tắt toàn bộ 6 phần.',
+                            sources: [],
+                            tabs: [{ id: 'video-tai-nguyen', label: 'Xem Video Hướng dẫn Web (Thẻ 06)' }]
+                        };
+                    }
+                    if (q.includes('số liệu') || q.includes('doanh thu') || q.includes('2000') || q.includes('2036') || q.includes('biểu đồ')) {
+                        return {
+                            text: 'Dưới đây là các số liệu trọng tâm được tổng hợp trên trang web:\n- **Ngành CNTT Việt Nam:** Doanh thu tăng từ **~0.3 tỷ USD (2000)** lên **138.5 tỷ USD (2023)** và ước đạt **165.0 tỷ USD (2026)** (~16.5% GDP, **1.85 triệu lao động**).\n- **Ngành Tự động hóa Việt Nam:** Quy mô đạt **4.500 triệu USD (2026)** với khoảng **55.000 robot công nghiệp** và **62%** ứng dụng AI/IoT.\n- **Dự báo đến 2036:** Phần mềm AI-Native đạt **$600 tỷ USD**, tỷ lệ áp dụng Smart Factory đạt **85%** và **90%** nhu cầu nhân lực tập trung vào Quản trị AI & Thiết kế hệ thống.',
+                            sources: [
+                                { title: 'Cổng Chuyển đổi số Quốc gia (dx.gov.vn)', uri: 'https://dx.gov.vn' },
+                                { title: 'Stanford HAI — AI Index Report', uri: 'https://aiindex.stanford.edu' }
+                            ],
+                            tabs: [
+                                { id: 'du-lieu', label: 'Mở Thẻ 04: Dữ liệu & Dự báo' },
+                                { id: 'he-thong-hoa', label: 'Mở Thẻ 05: Hệ thống hóa Lịch sử' }
+                            ]
+                        };
+                    }
+                    if (q.includes('cobot') || q.includes('digital twin') || q.includes('iiot') || q.includes('tự động hóa')) {
+                        return {
+                            text: 'Trong sản xuất thông minh hiện đại (xem chi tiết tại **Thẻ 03: Kỹ thuật & Tự động hóa**):\n- **Cobot (Robot cộng tác):** Robot thế hệ mới làm việc an toàn trực tiếp cùng con người, chi phí tối ưu cho cả doanh nghiệp vừa và nhỏ (SMEs).\n- **IIoT (Industrial IoT):** Mạng cảm biến công nghiệp thu thập dữ liệu nhiệt độ, rung động, năng lượng theo thời gian thực.\n- **Digital Twin (Bản sao số):** Mô hình ảo hóa toàn bộ dây chuyền/nhà máy giúp mô phỏng, tối ưu vận hành và **bảo trì dự đoán (Zero-Downtime)**.',
+                            sources: [
+                                { title: 'International Federation of Robotics (IFR)', uri: 'https://ifr.org' },
+                                { title: 'IEEE Robotics & Automation Society', uri: 'https://www.ieee-ras.org' }
+                            ],
+                            tabs: [{ id: 'dinh-huong', label: 'Mở Thẻ 03: Kỹ thuật & Tự động hóa' }]
+                        };
+                    }
+                    return {
+                        text: 'Mình là **Hướng dẫn tân thủ** của **TechVision2026**! Hiện kết nối AI trực tuyến đang tạm gián đoạn, nhưng bạn vẫn có thể khám phá trực tiếp **6 thẻ chuyên mục**, **7 biểu đồ tương tác**, **trình phát video VTV24** và **kho tài liệu chính thống** (dx.gov.vn, most.gov.vn, Stanford AI Index, IFR, WEF) ngay trên trang web.',
+                        sources: [
+                            { title: 'Cổng Chuyển đổi số Quốc gia', uri: 'https://dx.gov.vn' },
+                            { title: 'Bộ Khoa học và Công nghệ', uri: 'https://www.most.gov.vn' }
+                        ],
+                        tabs: [{ id: 'video-tai-nguyen', label: 'Mở Thẻ 06: Video & Liên kết' }]
+                    };
+                }
+
+                async function handleSendMessage(rawMessage) {
+                    const message = (rawMessage || '').trim();
+                    if (!message || isBusy) return;
+
+                    appendUserMessage(message);
+                    if (dom.aiChatInput) {
+                        dom.aiChatInput.value = '';
+                        dom.aiChatInput.style.height = 'auto';
+                    }
+
+                    isBusy = true;
+                    if (dom.aiSendBtn) dom.aiSendBtn.disabled = true;
+                    showTypingIndicator();
+
+                    try {
+                        const { text, sources } = await fetchGeminiWithRetry(message);
+                        removeTypingIndicator();
+                        const relatedTabs = detectRelatedTabs(`${message} ${text}`);
+                        appendAssistantMessage(text, sources, relatedTabs);
+                    } catch (_err) {
+                        removeTypingIndicator();
+                        const fallback = buildOfflineFallbackReply(message);
+                        appendAssistantMessage(fallback.text, fallback.sources, fallback.tabs);
+                    } finally {
+                        isBusy = false;
+                        if (dom.aiSendBtn) dom.aiSendBtn.disabled = false;
+                        if (dom.aiChatInput) dom.aiChatInput.focus();
+                    }
+                }
+
+                function renderWelcomeMessage() {
+                    if (!dom.aiMessagesContainer) return;
+                    dom.aiMessagesContainer.innerHTML = '';
+                    chatHistory = [];
+                    appendAssistantMessage(
+                        'Xin chào bạn! Mình là **Hướng dẫn tân thủ** — trợ lý AI đồng hành cùng bạn trên **TechVision2026**.\nMình có thể giúp bạn:\n- Giải đáp mọi nội dung, biểu đồ & số liệu (2000–2036) trên 6 chuyên mục của trang web.\n- Tư vấn kiến thức, xu hướng & tài liệu chính thống về ngành **CNTT và Tự động hóa**.\nBạn muốn tìm hiểu nội dung nào trước nhé?',
+                        [
+                            { title: 'dx.gov.vn', uri: 'https://dx.gov.vn' },
+                            { title: 'Stanford AI Index', uri: 'https://aiindex.stanford.edu' },
+                            { title: 'IFR Robotics', uri: 'https://ifr.org' }
+                        ],
+                        []
+                    );
+                }
+
+                function updateContextBadge() {
+                    if (!dom.aiCurrentContextBadge) return;
+                    const shortLabel = (TAB_LABELS[state.activeTab] || 'Thẻ 01').split(':')[0];
+                    dom.aiCurrentContextBadge.textContent = state.isAllViewMode ? 'Xem tất cả' : shortLabel;
+                }
+
+                function openChat() {
+                    if (isOpen || !dom.aiChatWindow) return;
+                    isOpen = true;
+                    dom.aiChatWindow.classList.remove('hidden', 'ai-chat-window-enter');
+                    void dom.aiChatWindow.offsetWidth;
+                    dom.aiChatWindow.classList.add('ai-chat-window-enter');
+                    if (dom.aiLauncherBtn) dom.aiLauncherBtn.setAttribute('aria-expanded', 'true');
+                    updateContextBadge();
+                    scrollToBottom();
+                    if (dom.aiChatInput) {
+                        setTimeout(() => dom.aiChatInput.focus(), 120);
+                    }
+                }
+
+                function closeChat() {
+                    if (!isOpen || !dom.aiChatWindow) return;
+                    isOpen = false;
+                    dom.aiChatWindow.classList.add('hidden');
+                    if (dom.aiLauncherBtn) dom.aiLauncherBtn.setAttribute('aria-expanded', 'false');
+                }
+
+                function toggleChat() {
+                    if (isOpen) closeChat();
+                    else openChat();
+                }
+
+                function init() {
+                    renderWelcomeMessage();
+                    updateContextBadge();
+
+                    if (dom.aiLauncherBtn) {
+                        dom.aiLauncherBtn.addEventListener('click', toggleChat);
+                    }
+                    if (dom.aiCloseChatBtn) {
+                        dom.aiCloseChatBtn.addEventListener('click', closeChat);
+                    }
+                    if (dom.aiClearChatBtn) {
+                        dom.aiClearChatBtn.addEventListener('click', renderWelcomeMessage);
+                    }
+                    if (dom.aiChatForm) {
+                        dom.aiChatForm.addEventListener('submit', (e) => {
+                            e.preventDefault();
+                            handleSendMessage(dom.aiChatInput ? dom.aiChatInput.value : '');
+                        });
+                    }
+                    if (dom.aiChatInput) {
+                        dom.aiChatInput.addEventListener('input', () => {
+                            dom.aiChatInput.style.height = 'auto';
+                            dom.aiChatInput.style.height = `${Math.min(dom.aiChatInput.scrollHeight, 96)}px`;
+                        });
+                        dom.aiChatInput.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' && !e.shiftKey) {
+                                e.preventDefault();
+                                handleSendMessage(dom.aiChatInput.value);
+                            }
+                        });
+                    }
+                    dom.aiPromptChips.forEach((chip) => {
+                        chip.addEventListener('click', () => {
+                            const promptText = chip.dataset.aiPrompt;
+                            if (promptText) handleSendMessage(promptText);
+                        });
+                    });
+                }
+
+                return { init, openChat, closeChat, isOpen: () => isOpen, updateContextBadge };
+            })();
 
             /* Bộ điều khiển Video Đồ Họa Chuyển Động Tự Tạo (HTML5 Canvas 1280x720) */
             const WebGuidePlayer = (() => {
@@ -1872,7 +2459,6 @@
                     ctx.stroke();
 
                     if (sceneIdx === 0) {
-                        // Mô phỏng 3 thẻ chỉ số tiêu điểm
                         const stats = [
                             { num: '165.0 Tỷ$', label: 'Doanh thu ngành CNTT 2026', color: '#38bdf8' },
                             { num: '62%', label: 'Ứng dụng AI/IoT Tự động hóa', color: '#60a5fa' },
@@ -1896,7 +2482,6 @@
                             ctx.fillText(st.label, bx + 28, 470);
                         });
                     } else if (sceneIdx === 1) {
-                        // Mô phỏng thanh 6 Tab & Sliding Pill
                         const tabs = ['01. Đổi mới', '02. CNTT', '03. Tự động hóa', '04. Dữ liệu', '05. Lịch sử', '06. Video'];
                         const activeIdx = Math.floor((elapsed * 1.4) % tabs.length);
                         tabs.forEach((t, i) => {
@@ -1911,7 +2496,6 @@
                             ctx.fillText(t, tx + 18, 372);
                         });
 
-                        // Vẽ con trỏ chuột di chuyển
                         const cursorX = 195 + activeIdx * 173;
                         ctx.fillStyle = '#38bdf8';
                         ctx.beginPath();
@@ -1922,7 +2506,6 @@
                         ctx.font = '500 20px Inter, sans-serif';
                         ctx.fillText('Mỗi thẻ là một chuyên mục độc lập với hình ảnh minh họa & nút chuyển tiếp ở cuối trang.', 140, 505);
                     } else if (sceneIdx === 2) {
-                        // Mô phỏng bàn phím 1-6 & Ngăn kéo Mục lục nhanh
                         const keys = ['1', '2', '3', '4', '5', '6', '←', '→'];
                         keys.forEach((k, i) => {
                             const kx = 140 + i * 125;
@@ -1943,7 +2526,6 @@
                         ctx.font = '500 20px Inter, sans-serif';
                         ctx.fillText('Nhấn phím số 1–6 trên bàn phím hoặc mở nút "Mục lục nhanh" ở góc phải dưới màn hình.', 140, 520);
                     } else if (sceneIdx === 3) {
-                        // Mô phỏng 7 Biểu đồ tương tác động
                         const bars = [120, 175, 220, 265, 295, 240];
                         bars.forEach((bh, i) => {
                             const animatedH = bh * (0.65 + 0.35 * Math.sin(elapsed * 2 + i));
@@ -1956,7 +2538,6 @@
                         ctx.font = '600 19px Inter, sans-serif';
                         ctx.fillText('Bấm nút "Chế độ: Từng thẻ / Xem tất cả" trên thanh thẻ để hiển thị đồng thời toàn bộ 6 phần.', 140, 325);
                     } else {
-                        // Mô phỏng Thẻ 06 Video & Liên kết
                         drawRoundRect(150, 325, 460, 250, 18);
                         ctx.fillStyle = '#1e293b';
                         ctx.fill();
@@ -1995,7 +2576,7 @@
                         const dt = ((timestamp - lastTimestamp) / 1000) * speed;
                         elapsed += dt;
                         if (elapsed >= TOTAL_DURATION) {
-                            elapsed = 0; // Tự động lặp vòng mượt mà
+                            elapsed = 0;
                         }
                     }
                     lastTimestamp = timestamp;
@@ -2093,6 +2674,18 @@
                 dom.guideTimeCurrent = document.getElementById('guide-time-current');
                 dom.guideTimeTotal = document.getElementById('guide-time-total');
                 dom.guideChapterBtns = Array.from(document.querySelectorAll('.guide-chapter-btn'));
+
+                // AI Assistant "Hướng dẫn tân thủ" DOM
+                dom.aiLauncherBtn = document.getElementById('ai-launcher-btn');
+                dom.aiChatWindow = document.getElementById('ai-chat-window');
+                dom.aiCloseChatBtn = document.getElementById('ai-close-chat-btn');
+                dom.aiClearChatBtn = document.getElementById('ai-clear-chat-btn');
+                dom.aiCurrentContextBadge = document.getElementById('ai-current-context-badge');
+                dom.aiMessagesContainer = document.getElementById('ai-messages-container');
+                dom.aiChatForm = document.getElementById('ai-chat-form');
+                dom.aiChatInput = document.getElementById('ai-chat-input');
+                dom.aiSendBtn = document.getElementById('ai-send-btn');
+                dom.aiPromptChips = Array.from(document.querySelectorAll('.ai-prompt-chip'));
             }
 
             /* Chuyển đổi nguồn Video trong Thẻ 06 */
@@ -2157,7 +2750,6 @@
                     dom.slidingPill.style.transition = '';
                 }
 
-                // Tự động căn giữa nút Tab đang chọn trên thanh cuộn ngang mobile
                 if (dom.tabScrollContainer && dom.tabScrollContainer.scrollWidth > dom.tabScrollContainer.clientWidth) {
                     const targetScrollLeft = activeBtn.offsetLeft - (dom.tabScrollContainer.clientWidth / 2) + (activeBtn.offsetWidth / 2);
                     dom.tabScrollContainer.scrollTo({
@@ -2531,7 +3123,7 @@
                 }
             }
 
-            /* Cập nhật trạng thái Active trên Tab Bar, Navbar & Drawer */
+            /* Cập nhật trạng thái Active trên Tab Bar, Navbar, Drawer & Trợ lý AI */
             function syncNavigationIndicators() {
                 dom.tabButtons.forEach((btn) => {
                     const isMatch = btn.dataset.tab === state.activeTab && !state.isAllViewMode;
@@ -2546,6 +3138,10 @@
                 dom.drawerTriggers.forEach((btn) => {
                     btn.classList.toggle('active', btn.dataset.tabTarget === state.activeTab && !state.isAllViewMode);
                 });
+
+                if (NoviceGuideAI && typeof NoviceGuideAI.updateContextBadge === 'function') {
+                    NoviceGuideAI.updateContextBadge();
+                }
 
                 updateSlidingPill(true);
             }
@@ -2691,7 +3287,6 @@
                     dom.readingProgress.style.width = `${percent}%`;
                 }
 
-                // Hiệu ứng thu gọn nhẹ thanh điều hướng khi cuộn sâu
                 if (dom.navbar && dom.navbarInner) {
                     if (scrollY > 60) {
                         dom.navbar.classList.add('navbar-compact');
@@ -2704,7 +3299,6 @@
                     }
                 }
 
-                // Nút cuộn lên đầu trang
                 if (dom.backToTop) {
                     if (scrollY > 450) {
                         dom.backToTop.classList.remove('hidden');
@@ -2743,9 +3337,15 @@
 
             /* Phím tắt điều hướng (1-6, Mũi tên trái/phải, Escape) */
             function handleKeydown(e) {
-                if (e.key === 'Escape' && !dom.tocDrawer.classList.contains('translate-x-full')) {
-                    closeDrawer();
-                    return;
+                if (e.key === 'Escape') {
+                    if (NoviceGuideAI.isOpen()) {
+                        NoviceGuideAI.closeChat();
+                        return;
+                    }
+                    if (!dom.tocDrawer.classList.contains('translate-x-full')) {
+                        closeDrawer();
+                        return;
+                    }
                 }
 
                 const tag = document.activeElement ? document.activeElement.tagName : '';
@@ -2784,14 +3384,12 @@
                     });
                 });
 
-                // Video Source Switching
                 dom.videoSourceBtns.forEach((btn) => {
                     btn.addEventListener('click', () => {
                         switchVideoSource(btn.dataset.videoSource);
                     });
                 });
 
-                // Canvas Video Guide Controls
                 if (dom.guidePlayBtn) {
                     dom.guidePlayBtn.addEventListener('click', () => WebGuidePlayer.togglePlay());
                 }
@@ -2846,6 +3444,7 @@
             function init() {
                 cacheDOM();
                 WebGuidePlayer.init();
+                NoviceGuideAI.init();
                 bindEvents();
                 setupObservers();
 
@@ -2853,7 +3452,6 @@
                 const startTab = VALID_TABS.includes(initialHash) ? initialHash : 'doi-moi';
                 switchTab(startTab, { shouldScroll: false, updateHash: false, skipExitAnim: true });
 
-                // Đảm bảo thanh trượt chỉ báo căn chỉnh chính xác sau khi font tải xong
                 requestAnimationFrame(() => updateSlidingPill(false));
                 if (document.fonts && document.fonts.ready) {
                     document.fonts.ready.then(() => updateSlidingPill(false));
